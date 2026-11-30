@@ -273,7 +273,7 @@ renderAdminFixtures();
 if(scheduleIssues.length)console.error('Validasi jadwal:',scheduleIssues);else console.info('Validasi jadwal: 132 fixture valid.');
 auth.onAuthStateChanged(user=>{const admin=isAdmin(user);$('admin-score-panel').classList.toggle('hidden',!admin);if(admin)renderAdminFixtures();$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Testing aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
 // Public read listener: visitor and admin see the same saved match records.
-db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{scores=snap.val()||{};renderAll();if(isAdmin())renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Testing: '+(err.code||err.message);});
+db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{scores=snap.val()||{};renderAll();if(isAdmin())renderAdminFixtures();showWinnerAnnouncement();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Testing: '+(err.code||err.message);});
 showDashboard();
 
 // Winner announcement: admin locks a final podium snapshot in Firebase Testing.
