@@ -165,6 +165,69 @@
 .winner-poster-modal .winner-secondary{background:#0a1728d9!important;border:1px solid #e4c46b!important;color:#fff4cf!important;backdrop-filter:blur(12px);box-shadow:0 5px 22px #0008}
 
 .winner-poster-modal #winner-podium[hidden]{display:none!important}
+
+/* Championship intro: real CSS inside style, responsive glass redesign */
+#winner-intro.winner-intro{
+ padding:14px!important;
+ background:transparent!important;
+}
+#winner-intro .winner-intro-video{
+ opacity:.9!important;
+ filter:saturate(1.12) contrast(1.06)!important;
+}
+#winner-intro .winner-intro-shade{
+ background:linear-gradient(180deg,rgba(2,6,17,.12) 0%,rgba(2,6,17,.30) 48%,rgba(2,6,17,.62) 100%)!important;
+}
+#winner-intro .winner-intro-content{
+ box-sizing:border-box!important;
+ width:min(560px,calc(100vw - 32px))!important;
+ max-width:560px!important;
+ padding:clamp(28px,5vw,46px) clamp(22px,5vw,42px) clamp(26px,4vw,38px)!important;
+ border:1px solid rgba(241,205,111,.82)!important;
+ border-radius:clamp(24px,4vw,34px)!important;
+ background:linear-gradient(135deg,rgba(8,22,39,.48),rgba(3,10,22,.40))!important;
+ -webkit-backdrop-filter:blur(17px) saturate(145%)!important;
+ backdrop-filter:blur(17px) saturate(145%)!important;
+ box-shadow:0 24px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.24),0 0 32px rgba(224,180,72,.10)!important;
+}
+#winner-intro .winner-intro-kicker{
+ font-size:clamp(.62rem,2vw,.76rem)!important;
+ letter-spacing:.22em!important;color:#ffe5a0!important;
+}
+#winner-intro .winner-intro-emblem{
+ font-size:clamp(3.5rem,12vw,5rem)!important;
+ margin:18px 0 12px!important;
+ filter:drop-shadow(0 7px 22px rgba(255,196,72,.55))!important;
+}
+#winner-intro .winner-intro-content h1{
+ font-size:clamp(2.4rem,8.5vw,4rem)!important;
+ line-height:.98!important;letter-spacing:.015em!important;
+ text-shadow:0 5px 30px rgba(255,201,88,.28)!important;
+}
+#winner-intro .winner-intro-content p{
+ margin:18px 0 28px!important;color:#f0f4fa!important;
+ font-size:clamp(.92rem,2.5vw,1.08rem)!important;
+}
+#winner-intro #winner-start{
+ box-sizing:border-box!important;width:100%!important;
+ min-height:64px!important;padding:18px 20px!important;
+ border-radius:17px!important;
+ background:linear-gradient(110deg,#fff0b8 0%,#edc45f 35%,#b9822c 72%,#f8dc8b 100%)!important;
+ border:1px solid rgba(255,245,196,.95)!important;color:#171208!important;
+ box-shadow:0 12px 34px rgba(203,151,48,.30),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 8px rgba(87,50,9,.12)!important;
+ font-size:clamp(.84rem,2.5vw,.98rem)!important;font-weight:900!important;letter-spacing:.07em!important;
+}
+#winner-intro .winner-intro-content small{display:none!important}
+@media(max-width:480px){
+ #winner-intro.winner-intro{padding:10px!important}
+ #winner-intro .winner-intro-content{width:calc(100vw - 28px)!important;padding:30px 22px 26px!important}
+ #winner-intro .winner-intro-emblem{margin:14px 0 9px!important}
+ #winner-intro .winner-intro-content p{margin:14px 0 22px!important}
+ #winner-intro #winner-start{min-height:58px!important;padding:16px 12px!important;font-size:.82rem!important}
+}
+@media(min-width:768px){
+ #winner-intro .winner-intro-content{width:min(560px,calc(100vw - 64px))!important}
+}
 </style>
 </head>
 <body>
@@ -354,36 +417,3 @@ db.ref(WINNER_CONFIG_PATH).on('value',snap=>{winnerConfig=snap.val()||null;updat
 function startPodiumMusic(){const music=$('winner-bg-music');if(!music||!$('winner-overlay').classList.contains('show'))return;music.volume=.3;if(music.paused){music.play().catch(err=>console.warn('Musik kemenangan perlu tombol mulai',err));}}
 </script>
 </body></html>
-
-/* Refined glass championship intro */
-.winner-intro{padding:clamp(16px,4vw,28px);background:#020713!important}
-.winner-intro-video{opacity:.82!important;filter:saturate(1.08) contrast(1.04)!important}
-.winner-intro-shade{background:linear-gradient(180deg,#02061135 0%,#02061166 58%,#020611a6 100%)!important}
-.winner-intro-content{
- width:min(460px,100%)!important;
- padding:clamp(26px,6vw,42px) clamp(20px,5vw,34px) clamp(25px,5vw,36px)!important;
- border:1px solid #e9c86f!important;
- border-radius:30px!important;
- background:linear-gradient(145deg,rgba(12,28,46,.54),rgba(4,11,23,.42))!important;
- -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
- backdrop-filter:blur(18px) saturate(135%)!important;
- box-shadow:0 24px 80px #0009,0 0 0 1px #fff1,inset 0 1px 0 #fff4!important;
-}
-.winner-intro-kicker{font-size:.7rem!important;letter-spacing:.22em!important;color:#ffe4a0!important}
-.winner-intro-emblem{font-size:clamp(3.2rem,13vw,4.4rem)!important;margin:18px 0 10px!important;filter:drop-shadow(0 6px 20px #ffc64c88)!important}
-.winner-intro-content h1{font-size:clamp(2.15rem,9vw,3.2rem)!important;line-height:1.02!important;letter-spacing:.025em!important;text-shadow:0 5px 28px #e7b84d55!important}
-.winner-intro-content p{margin:14px 0 26px!important;color:#e1e8f2!important;font-size:1rem!important}
-.winner-intro-content button{
- min-height:60px!important;border-radius:16px!important;padding:17px 16px!important;
- background:linear-gradient(115deg,#fff0b4 0%,#eac15d 38%,#b98025 72%,#f4d77d 100%)!important;
- border:1px solid #fff1bd!important;color:#17120a!important;
- box-shadow:0 12px 32px #d8a53d44,inset 0 1px 0 #fff9,inset 0 -3px 8px #7d4c1426!important;
- font-size:.9rem!important;font-weight:900!important;letter-spacing:.075em!important;
- transition:transform .18s ease,filter .18s ease!important;
-}
-.winner-intro-content button:active{transform:scale(.985)!important;filter:brightness(1.08)!important}
-.winner-intro-content small{display:none!important}
-@media(max-width:420px){
- .winner-intro-content{border-radius:26px!important;padding:28px 20px 25px!important}
- .winner-intro-content button{min-height:56px!important;font-size:.82rem!important}
-}
