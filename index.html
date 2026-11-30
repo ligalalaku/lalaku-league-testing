@@ -354,3 +354,36 @@ db.ref(WINNER_CONFIG_PATH).on('value',snap=>{winnerConfig=snap.val()||null;updat
 function startPodiumMusic(){const music=$('winner-bg-music');if(!music||!$('winner-overlay').classList.contains('show'))return;music.volume=.3;if(music.paused){music.play().catch(err=>console.warn('Musik kemenangan perlu tombol mulai',err));}}
 </script>
 </body></html>
+
+/* Refined glass championship intro */
+.winner-intro{padding:clamp(16px,4vw,28px);background:#020713!important}
+.winner-intro-video{opacity:.82!important;filter:saturate(1.08) contrast(1.04)!important}
+.winner-intro-shade{background:linear-gradient(180deg,#02061135 0%,#02061166 58%,#020611a6 100%)!important}
+.winner-intro-content{
+ width:min(460px,100%)!important;
+ padding:clamp(26px,6vw,42px) clamp(20px,5vw,34px) clamp(25px,5vw,36px)!important;
+ border:1px solid #e9c86f!important;
+ border-radius:30px!important;
+ background:linear-gradient(145deg,rgba(12,28,46,.54),rgba(4,11,23,.42))!important;
+ -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;
+ box-shadow:0 24px 80px #0009,0 0 0 1px #fff1,inset 0 1px 0 #fff4!important;
+}
+.winner-intro-kicker{font-size:.7rem!important;letter-spacing:.22em!important;color:#ffe4a0!important}
+.winner-intro-emblem{font-size:clamp(3.2rem,13vw,4.4rem)!important;margin:18px 0 10px!important;filter:drop-shadow(0 6px 20px #ffc64c88)!important}
+.winner-intro-content h1{font-size:clamp(2.15rem,9vw,3.2rem)!important;line-height:1.02!important;letter-spacing:.025em!important;text-shadow:0 5px 28px #e7b84d55!important}
+.winner-intro-content p{margin:14px 0 26px!important;color:#e1e8f2!important;font-size:1rem!important}
+.winner-intro-content button{
+ min-height:60px!important;border-radius:16px!important;padding:17px 16px!important;
+ background:linear-gradient(115deg,#fff0b4 0%,#eac15d 38%,#b98025 72%,#f4d77d 100%)!important;
+ border:1px solid #fff1bd!important;color:#17120a!important;
+ box-shadow:0 12px 32px #d8a53d44,inset 0 1px 0 #fff9,inset 0 -3px 8px #7d4c1426!important;
+ font-size:.9rem!important;font-weight:900!important;letter-spacing:.075em!important;
+ transition:transform .18s ease,filter .18s ease!important;
+}
+.winner-intro-content button:active{transform:scale(.985)!important;filter:brightness(1.08)!important}
+.winner-intro-content small{display:none!important}
+@media(max-width:420px){
+ .winner-intro-content{border-radius:26px!important;padding:28px 20px 25px!important}
+ .winner-intro-content button{min-height:56px!important;font-size:.82rem!important}
+}
