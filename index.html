@@ -110,6 +110,22 @@
 #confetti-layer{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:none}.winner-fireworks-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}@keyframes winnerFade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#winner-overlay.show{animation:none}}
 .winner-lock-controls{margin-top:14px;padding:13px;border:1px solid #526985;border-radius:12px;background:#071321}.winner-lock-controls h3{margin:0 0 7px;color:#f4d98d;font-size:1rem}.winner-lock-controls p{margin:0 0 10px;color:#b6c2d3;font-size:.8rem}.winner-lock-actions{display:flex;gap:8px;flex-wrap:wrap}.winner-lock-actions button{border:1px solid #d9b454;border-radius:9px;padding:9px 12px;background:#13263c;color:#fff;font-weight:800}.winner-lock-actions button.primary{background:linear-gradient(135deg,#ffe89a,#c18b28);color:#17120a}
+
+/* Premium borderless champion announcement refresh */
+#winner-overlay{background:linear-gradient(180deg,#020712b8,#030814e8);backdrop-filter:blur(18px) saturate(1.2)}
+.winner-modal{width:min(560px,100%);border:0!important;border-radius:30px!important;padding:clamp(22px,5vw,36px) clamp(14px,4vw,28px) 24px!important;background:radial-gradient(ellipse at 50% 0%,#263e58e8 0%,#101e31f2 44%,#050b16f7 100%)!important;box-shadow:0 30px 100px #000c!important;outline:0!important}
+.winner-eyebrow{font-size:.62rem;letter-spacing:.28em;color:#e8c879}.winner-title{font-size:clamp(2rem,8vw,3.2rem)!important;letter-spacing:.035em;text-shadow:0 5px 35px #e5bd5b44!important}.winner-subtitle{color:#aebfd2;letter-spacing:.03em}
+.winner-podium{gap:clamp(4px,2vw,14px);margin:22px 0 24px;align-items:center}
+.winner-place,.winner-place.first{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 3px 12px!important;transform:none!important;position:relative}
+.winner-place.first{transform:translateY(-9px)!important;background:linear-gradient(180deg,#d6ad4b12,transparent 78%)!important}
+.winner-place.first:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:58%;height:2px;background:linear-gradient(90deg,transparent,#f7df9a,transparent);box-shadow:0 0 18px #e8c46a55}
+.winner-medal{font-size:clamp(1.7rem,6vw,2.5rem);filter:drop-shadow(0 5px 12px #0008);margin-bottom:5px}
+.winner-photo-frame{width:clamp(68px,21vw,112px)!important;height:clamp(94px,29vw,146px)!important;padding:3px!important;border-radius:16px!important;background:linear-gradient(145deg,#f8e6a6,#9a722b 38%,#f4d681 65%,#5c4218)!important;box-shadow:0 12px 28px #0008,0 0 24px #e4bd5a16!important;overflow:hidden}
+.winner-photo-frame:before{border:0!important}.winner-player-photo{border:0!important;border-radius:13px!important;background:#07101d!important;object-fit:contain!important;box-shadow:none!important}
+.winner-place.first .winner-photo-frame{width:clamp(78px,24vw,124px)!important;height:clamp(108px,33vw,160px)!important;box-shadow:0 14px 35px #0009,0 0 32px #e8c15a28!important}
+.winner-rank{font-size:.6rem!important;letter-spacing:.18em!important;color:#d9c28d!important;font-weight:800}.winner-name{font-size:clamp(.76rem,3.2vw,1rem)!important;color:#fff!important;font-weight:800!important}.winner-points{font-size:.68rem!important;color:#b7c5d6!important;letter-spacing:.08em}
+.winner-actions{margin-top:8px}.winner-secondary{border:1px solid #d4b66b!important;border-radius:999px!important;background:linear-gradient(180deg,#1b2b40,#0a1422)!important;color:#f4d98d!important;padding:11px 24px!important;box-shadow:0 8px 25px #0006!important}.winner-hint{color:#71839a!important;font-size:.65rem!important;letter-spacing:.04em}
+@media(max-width:390px){.winner-modal{padding:20px 10px 18px!important}.winner-podium{gap:1px}.winner-place{padding-left:0!important;padding-right:0!important}.winner-name{font-size:.72rem!important}}
 </style>
 </head>
 <body>
