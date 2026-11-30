@@ -157,6 +157,12 @@
 #winner-overlay{scrollbar-width:none!important}
 .winner-modal{scrollbar-width:none!important;-ms-overflow-style:none!important}
 .winner-modal::-webkit-scrollbar,#winner-overlay::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
+
+/* Uploaded transparent/glass champion poster */
+.winner-poster-modal{width:min(920px,94vw)!important;max-height:90dvh!important;overflow:visible!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column;align-items:center;gap:8px}
+.winner-poster-image{display:block;width:100%;max-width:100%;max-height:82dvh;object-fit:contain;object-position:center;margin:0 auto;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.winner-poster-modal .winner-actions{margin:0;position:relative;z-index:4}
+.winner-poster-modal .winner-secondary{background:#0a1728d9!important;border:1px solid #e4c46b!important;color:#fff4cf!important;backdrop-filter:blur(12px);box-shadow:0 5px 22px #0008}
 </style>
 </head>
 <body>
@@ -164,7 +170,7 @@
 <div id="winner-intro" class="winner-intro" role="dialog" aria-modal="true" aria-label="Mulai pengumuman juara"><video class="winner-intro-video" src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/podium-background-1920x1080.mp4" muted loop playsinline preload="metadata"></video><div class="winner-intro-shade"></div><div class="winner-intro-content"><div class="winner-intro-kicker">LALAKU LEAGUE · SEASON 2</div><div class="winner-intro-emblem">🏆</div><h1>THE CHAMPIONS</h1><p>Siap menyambut para juara?</p><button id="winner-start" type="button">▶ PUTAR &amp; LIHAT JUARA</button><small>Musik kemenangan · Podium eksklusif</small></div></div>
 <div id="winner-overlay" role="dialog" aria-modal="true" aria-labelledby="winner-title">
  <video id="winner-bg-video" class="winner-bg-video" src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/podium-background-1920x1080.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video><audio id="winner-bg-music" src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/Musik1.mp3" preload="auto" loop></audio><div class="winner-bg-shade" aria-hidden="true"></div>
- <section class="winner-modal"><div class="winner-eyebrow">LALAKU LEAGUE · SEASON 2</div><h2 class="winner-title" id="winner-title">THE CHAMPIONS</h2><p class="winner-subtitle">Selamat kepada para juara musim ini!</p><div class="winner-podium" id="winner-podium"></div><div class="winner-actions"><button type="button" class="winner-secondary" id="winner-close">Tutup</button></div></section>
+ <section class="winner-modal winner-poster-modal"><img class="winner-poster-image" src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/bg_juara.png" alt="Poster pengumuman juara Lalaku League Season 2"><div class="winner-eyebrow" hidden>LALAKU LEAGUE · SEASON 2</div><h2 class="winner-title" id="winner-title" hidden>THE CHAMPIONS</h2><p class="winner-subtitle" hidden>Selamat kepada para juara musim ini!</p><div class="winner-podium" id="winner-podium" hidden></div><div class="winner-actions"><button type="button" class="winner-secondary" id="winner-close">Tutup</button></div></section>
 </div><div id="confetti-layer" aria-hidden="true"></div>
 
 <div class="wrap">
