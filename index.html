@@ -291,6 +291,6 @@ async function disableWinnerAnnouncement(){if(!isAdmin()){ $('winner-lock-status
 $('winner-close').addEventListener('click',()=>{$('winner-overlay').classList.remove('show');const bgVideo=$('winner-bg-video');if(bgVideo)bgVideo.pause();const bgMusic=$('winner-bg-music');if(bgMusic){bgMusic.pause();bgMusic.currentTime=0;}stopWinnerConfetti();});
 
 db.ref(WINNER_CONFIG_PATH).on('value',snap=>{winnerConfig=snap.val()||null;updateWinnerLockStatus();showWinnerAnnouncement();},err=>{console.error('Winner announcement config:',err);$('winner-lock-status').textContent='Gagal membaca pengaturan pengumuman: '+(err.code||err.message);});
-function startPodiumMusic(){const music=$('winner-bg-music');if(!music)return;music.volume=.3;if(music.paused){music.play().catch(err=>console.warn('Autoplay musik dibatasi browser',err));}}window.addEventListener('load',()=>{startPodiumMusic();});['pointerdown','touchstart','click','keydown'].forEach(type=>{document.addEventListener(type,()=>{startPodiumMusic();},{once:true,passive:true});});
+function startPodiumMusic(){const music=$('winner-bg-music');if(!music||!$('winner-overlay').classList.contains('show'))return;music.volume=.3;if(music.paused){music.play().catch(err=>console.warn('Autoplay musik dibatasi browser',err));}}window.addEventListener('load',()=>{startPodiumMusic();});['pointerdown','touchstart','click','keydown'].forEach(type=>{document.addEventListener(type,()=>{startPodiumMusic();},{once:true,passive:true});});
 </script>
 </body></html>
