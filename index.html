@@ -99,7 +99,7 @@
 @media(max-width:420px){.season1-grid{gap:9px}.season1-tile{padding:13px}.season1-tile h3{font-size:.9rem}.season1-tile p{font-size:.75rem}}
 
 /* Winner announcement + lightweight confetti celebration (Testing) */
-#winner-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:#020611d9;backdrop-filter:blur(9px)}
+#winner-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:#02061188;backdrop-filter:blur(2px);overflow:hidden}#winner-overlay .winner-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}#winner-overlay:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#02061155,#02061199)}#winner-overlay .winner-modal{z-index:2;background:linear-gradient(145deg,#0b1b2cdd,#07111eee);backdrop-filter:blur(7px)}
 #winner-overlay.show{display:flex;animation:winnerFade .35s ease both}
 .winner-modal{position:relative;width:min(520px,100%);max-height:min(90dvh,780px);overflow:auto;border:1px solid #d9b454;border-radius:24px;padding:24px 20px 20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#31577a 0%,#11243a 42%,#07111e 100%);box-shadow:0 24px 80px #000b,inset 0 1px 0 #fff2}
 .winner-eyebrow{color:#f4d98d;font-size:.72rem;font-weight:900;letter-spacing:.2em}.winner-title{margin:7px 0 3px;color:#ffe7a0;font-size:clamp(1.7rem,7vw,2.4rem);font-weight:1000;line-height:1.05;text-shadow:0 3px 18px #f0c75b55}.winner-subtitle{margin:0 0 20px;color:#c5d2e2;font-size:.88rem}
@@ -113,6 +113,7 @@
 <body>
 <div class="site-bg"></div>
 <audio id="winner-music" src="Musik1.mp3" preload="auto" loop></audio><div id="winner-overlay" role="dialog" aria-modal="true" aria-labelledby="winner-title">
+ <video class="winner-video-bg" id="winner-video-bg" src="bg_juara01.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <section class="winner-modal"><div class="winner-eyebrow">LALAKU LEAGUE · SEASON 2</div><h2 class="winner-title" id="winner-title">PODIUM SEMENTARA</h2><p class="winner-subtitle">Posisi juara berdasarkan klasemen saat ini.</p><div class="winner-podium" id="winner-podium"></div><div class="winner-actions"><button type="button" class="winner-primary" id="winner-view-standings">Lihat Klasemen</button><button type="button" class="winner-secondary" id="winner-sound">▶ Putar suara kemenangan</button><button type="button" class="winner-secondary" id="winner-close">Tutup</button></div><p class="winner-hint">Pengumuman ditampilkan sekali per sesi. Suara dimainkan setelah tombol ditekan.</p></section>
 </div><div id="confetti-layer" aria-hidden="true"></div>
 
