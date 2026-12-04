@@ -228,9 +228,21 @@
 @media(min-width:768px){
  #winner-intro .winner-intro-content{width:min(560px,calc(100vw - 64px))!important}
 }
+
+/* Maintenance lock screen — Testing only */
+#lalaku-maintenance-lock{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;padding:18px;background:radial-gradient(ellipse at 50% 0%,#123b60 0%,#06101d 62%,#02060c 100%);overscroll-behavior:contain}
+#lalaku-maintenance-lock img{display:block;width:min(100%,1100px);height:auto;max-height:calc(100dvh - 36px);object-fit:contain;border-radius:18px;box-shadow:0 18px 70px #000b}
+#lalaku-maintenance-lock:after{content:"";position:fixed;inset:0;pointer-events:none;border:2px solid #e7bb50;opacity:.22}
+body.lalaku-maintenance-active{overflow:hidden!important}
+
 </style>
 </head>
 <body>
+
+<div id="lalaku-maintenance-lock" role="dialog" aria-modal="true" aria-label="Website sedang dalam pemeliharaan">
+  <img src="./maintenance-screen.svg" alt="Website Lalaku League sedang dalam pemeliharaan. Kami akan kembali online segera.">
+</div>
+
 <div class="site-bg"></div>
 <div id="winner-intro" class="winner-intro" role="dialog" aria-modal="true" aria-label="Mulai pengumuman juara"><video class="winner-intro-video" src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/bg_juara01.mp4?v=20261201c" muted loop playsinline preload="metadata"></video><div class="winner-intro-shade"></div><div class="winner-intro-content"><div class="winner-intro-kicker">LALAKU LEAGUE · SEASON 2</div><div class="winner-intro-emblem">🏆</div><h1>THE CHAMPIONS</h1><p>Siap menyambut para juara?</p><button id="winner-start" type="button">▶ PUTAR &amp; LIHAT JUARA</button><small>Musik kemenangan · Podium eksklusif</small></div></div>
 <div id="winner-overlay" role="dialog" aria-modal="true" aria-labelledby="winner-title">
@@ -416,4 +428,22 @@ $('winner-close').addEventListener('click',()=>{$('winner-overlay').classList.re
 db.ref(WINNER_CONFIG_PATH).on('value',snap=>{winnerConfig=snap.val()||null;updateWinnerLockStatus();showWinnerAnnouncement();},err=>{console.error('Winner announcement config:',err);$('winner-lock-status').textContent='Gagal membaca pengaturan pengumuman: '+(err.code||err.message);});
 function startPodiumMusic(){const music=$('winner-bg-music');if(!music||!$('winner-overlay').classList.contains('show'))return;music.volume=.3;if(music.paused){music.play().catch(err=>console.warn('Musik kemenangan perlu tombol mulai',err));}}
 </script>
+
+<script>
+/* TESTING MAINTENANCE MODE: set to false to reopen the website. */
+(function(){
+  const MAINTENANCE_MODE = true;
+  if (!MAINTENANCE_MODE) return;
+  document.body.classList.add('lalaku-maintenance-active');
+  document.documentElement.style.overflow = 'hidden';
+  const lock = document.getElementById('lalaku-maintenance-lock');
+  if (lock) {
+    lock.addEventListener('keydown', function(event) {
+      if (event.key === 'Tab') { event.preventDefault(); }
+    });
+    lock.addEventListener('contextmenu', function(event) { event.preventDefault(); });
+  }
+})();
+</script>
+
 </body></html>
