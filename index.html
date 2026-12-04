@@ -235,12 +235,34 @@
 #lalaku-maintenance-lock:after{content:"";position:fixed;inset:0;pointer-events:none;border:2px solid #e7bb50;opacity:.22}
 body.lalaku-maintenance-active{overflow:hidden!important}
 
+#lalaku-maintenance-lock{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:12px}
+#lalaku-maintenance-art{width:min(100%,1100px)}
+#lalaku-admin-access{position:fixed;right:14px;bottom:12px;border:1px solid #8b713b;border-radius:999px;padding:7px 12px;background:#071426;color:#9eabc0;font-size:10px;letter-spacing:.12em;opacity:.65}
+#lalaku-admin-access:hover{opacity:1;color:#ffe49a;border-color:#e8bd55}
+.lalaku-admin-form{display:none;width:min(92vw,390px);padding:20px;border:1px solid #d6ad55;border-radius:18px;background:linear-gradient(145deg,#102943,#050d19);box-shadow:0 18px 60px #000c}
+.lalaku-admin-form.show{display:grid;gap:11px}
+.lalaku-admin-title{color:#ffe49a;font-weight:900;letter-spacing:.1em;text-align:center}
+.lalaku-admin-form input{width:100%;min-height:46px;border:1px solid #526985;border-radius:10px;padding:10px 12px;background:#071426;color:#fff;font:inherit}
+.lalaku-admin-form button{min-height:43px;border:1px solid #d8ad4b;border-radius:10px;background:linear-gradient(135deg,#f5d778,#bd8427);color:#111827;font-weight:900}
+.lalaku-admin-form button#lalaku-maintenance-cancel{background:#14263a;color:#e7edf6;border-color:#526985}
+#lalaku-maintenance-status{min-height:18px;margin:0;color:#ffe49a;font-size:12px;text-align:center}
+
+
 </style>
 </head>
 <body>
 
 <div id="lalaku-maintenance-lock" role="dialog" aria-modal="true" aria-label="Website sedang dalam pemeliharaan">
-  <img src="./maintenance-screen.svg" alt="Website Lalaku League sedang dalam pemeliharaan. Kami akan kembali online segera.">
+  <img id="lalaku-maintenance-art" src="./maintenance-screen.svg" alt="Website Lalaku League sedang dalam pemeliharaan. Kami akan kembali online segera.">
+  <button id="lalaku-admin-access" type="button" aria-label="Akses admin">ADMIN</button>
+  <form id="lalaku-admin-form" class="lalaku-admin-form" autocomplete="on">
+    <div class="lalaku-admin-title">AKSES ADMIN TESTING</div>
+    <input id="lalaku-maintenance-email" type="email" autocomplete="username" placeholder="Email admin" required>
+    <input id="lalaku-maintenance-password" type="password" autocomplete="current-password" placeholder="Kata sandi admin" required>
+    <button id="lalaku-maintenance-submit" type="submit">MASUK KE WEBSITE</button>
+    <button id="lalaku-maintenance-cancel" type="button">BATAL</button>
+    <p id="lalaku-maintenance-status" role="status" aria-live="polite"></p>
+  </form>
 </div>
 
 <div class="site-bg"></div>
@@ -430,19 +452,42 @@ function startPodiumMusic(){const music=$('winner-bg-music');if(!music||!$('winn
 </script>
 
 <script>
-/* TESTING MAINTENANCE MODE: set to false to reopen the website. */
+/* TESTING MAINTENANCE MODE: visitors remain locked; only the authorized Firebase admin UID can enter. */
 (function(){
   const MAINTENANCE_MODE = true;
   if (!MAINTENANCE_MODE) return;
+  const lock=document.getElementById('lalaku-maintenance-lock');
+  const form=document.getElementById('lalaku-admin-form');
+  const access=document.getElementById('lalaku-admin-access');
+  const status=document.getElementById('lalaku-maintenance-status');
+  const submit=document.getElementById('lalaku-maintenance-submit');
+  const hideLock=()=>{lock.style.display='none';document.body.classList.remove('lalaku-maintenance-active');document.documentElement.style.overflow='';};
   document.body.classList.add('lalaku-maintenance-active');
-  document.documentElement.style.overflow = 'hidden';
-  const lock = document.getElementById('lalaku-maintenance-lock');
-  if (lock) {
-    lock.addEventListener('keydown', function(event) {
-      if (event.key === 'Tab') { event.preventDefault(); }
-    });
-    lock.addEventListener('contextmenu', function(event) { event.preventDefault(); });
-  }
+  document.documentElement.style.overflow='hidden';
+  access.addEventListener('click',()=>{form.classList.toggle('show');status.textContent='';if(form.classList.contains('show'))document.getElementById('lalaku-maintenance-email').focus();});
+  document.getElementById('lalaku-maintenance-cancel').addEventListener('click',()=>{form.classList.remove('show');form.reset();status.textContent='';});
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const email=document.getElementById('lalaku-maintenance-email').value.trim();
+    const password=document.getElementById('lalaku-maintenance-password').value;
+    if(!email||!password)return;
+    submit.disabled=true;status.textContent='Memverifikasi akun admin...';
+    try{
+      const credential=await auth.signInWithEmailAndPassword(email,password);
+      if(credential.user&&credential.user.uid===ADMIN_UID){
+        status.textContent='Admin terverifikasi. Membuka website Testing...';
+        hideLock();
+      }else{
+        await auth.signOut();
+        status.textContent='Akun berhasil login, tetapi bukan UID admin yang diizinkan.';
+      }
+    }catch(error){status.textContent='Login gagal. Periksa email dan kata sandi akun Testing.';}
+    finally{submit.disabled=false;document.getElementById('lalaku-maintenance-password').value='';}
+  });
+  auth.onAuthStateChanged(user=>{
+    if(user&&user.uid===ADMIN_UID)hideLock();
+    else{lock.style.display='grid';document.body.classList.add('lalaku-maintenance-active');document.documentElement.style.overflow='hidden';}
+  });
 })();
 </script>
 
