@@ -89,22 +89,22 @@
       <button class="menu-card" data-page="standings"><span class="menu-art standings"></span><span class="card-content"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H3v2a5 5 0 0 0 5 5M17 6h4v2a5 5 0 0 1-5 5"/></svg></span><span class="card-copy"><strong>Klasemen</strong><small>Peringkat dan statistik liga</small></span><span class="arrow">›</span></span></button>
       <button class="menu-card" data-page="players"><span class="menu-art players"></span><span class="card-content"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="card-copy"><strong>Pemain</strong><small>Profil, foto, dan performa</small></span><span class="arrow">›</span></span></button>
       <button class="menu-card" data-page="matches"><span class="menu-art matches"></span><span class="card-content"><span class="menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2M14 17h2"/></svg></span><span class="card-copy"><strong>Pertandingan</strong><small>Jadwal, skor, dan hasil</small></span><span class="arrow">›</span></span></button>
-    </div><section class="promo"><div class="promo-copy"><small>IKUTI PERJALANAN</small><h2>12 PEMAIN</h2><p>DALAM PEREBUTAN GELAR</p><p>LALAKU LEAGUE SEASON 2</p><button class="btn secondary" style="margin-top:14px" data-page="info">Kenali Liga Ini</button></div></section><section id="dashboard-live" class="page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Firebase Testing...</p></section></section>
+    </div><section class="promo"><div class="promo-copy"><small>IKUTI PERJALANAN</small><h2>12 PEMAIN</h2><p>DALAM PEREBUTAN GELAR</p><p>LALAKU LEAGUE SEASON 2</p><button class="btn secondary" style="margin-top:14px" data-page="info">Kenali Liga Ini</button></div></section><section id="dashboard-live" class="page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Firebase Production...</p></section></section>
      <section id="detail" class="page-panel hidden"></section>
   </main>
   
 <section id="admin-login-panel" class="page-panel" style="max-width:980px;margin:28px auto 12px">
-  <h2>Firebase Testing · Akses Admin</h2>
-  <p class="muted">Login menggunakan akun Firebase Testing. Panel input skor hanya tampil untuk UID admin yang diizinkan.</p>
+  <h2>Portal Administrator Liga</h2>
+  <p class="muted">Akses administrator diperuntukkan bagi petugas resmi. Fitur pengelolaan pertandingan dan pencatatan skor hanya tersedia bagi akun yang telah memperoleh otorisasi.</p>
   <div class="admin-login-grid">
-    <label>Email akun admin<input id="admin-email" type="email" autocomplete="username" placeholder="Email Firebase Testing"></label>
-    <label>Kata sandi<input id="admin-password" type="password" autocomplete="current-password" placeholder="Kata sandi akun Testing"></label>
+    <label>Email akun admin<input id="admin-email" type="email" autocomplete="username" placeholder="Email Firebase Production"></label>
+    <label>Kata sandi<input id="admin-password" type="password" autocomplete="current-password" placeholder="Kata sandi akun Production"></label>
   </div>
   <div class="admin-actions"><button class="btn" id="admin-login" type="button">Masuk Admin</button><button class="btn secondary" id="admin-logout" type="button">Keluar</button></div>
   <p id="admin-auth-status" class="status-text" role="status" aria-live="polite">Status: mode pengunjung. Data pertandingan sedang dimuat.</p>
 </section>
 <section id="admin-score-panel" class="page-panel hidden" style="max-width:980px;margin:12px auto 28px">
-  <h2>Input Skor Admin · Firebase Testing</h2>
+  <h2>Input Skor Admin · Firebase Production</h2>
   <p class="muted">Akses dibatasi berdasarkan UID Firebase admin. Masukkan skor langsung pada setiap pertandingan. Penyimpanan dilakukan per pertandingan agar catatan laga lain tidak tertimpa.</p>
   <div class="round-tabs" role="tablist" aria-label="Pilih putaran">
     <button class="round-tab active" type="button" data-admin-round="1">PUTARAN PERTAMA<small>Leg 1 · 66 pertandingan</small></button>
@@ -117,17 +117,17 @@
   <p id="admin-save-status" class="status-text" role="status" aria-live="polite">Pilih pertandingan dan masukkan skor. Setiap pertandingan disimpan secara terpisah.</p>
 </section>
 
-<footer>e_Football Lalaku League Season 2 · Firebase Testing · Admin & Pengunjung</footer>
+<footer><div>LALAKU LEAGUE SEASON 2 · SISTEM INFORMASI DAN PENGELOLAAN LIGA</div><div style="margin-top:8px;color:#f1c85b;font-weight:600;text-shadow:0 0 10px rgba(241,200,91,.18)">Dikembangkan oleh BangYAR · Hak Cipta © 2026 BangYAR. Seluruh hak cipta dilindungi.</div></footer>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-// Firebase project khusus TESTING. Jangan arahkan ke project produksi.
-const firebaseConfig={apiKey:"AIzaSyDRPfe9mhnfW4KaOrbyTpDBYks3L7Mxl_0",authDomain:"lalaku-league-testing.firebaseapp.com",databaseURL:"https://lalaku-league-testing-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"lalaku-league-testing",storageBucket:"lalaku-league-testing.firebasestorage.app",messagingSenderId:"564911465871",appId:"1:564911465871:web:aa35ad269d787e0e27d7fa",measurementId:"G-MDVXD56JWZ"};
+// Firebase project khusus PRODUCTION. Website Testing tetap terpisah.
+const firebaseConfig={apiKey:"AIzaSyCDsdGEAJfMZXT940Xvc2ZbE5XgDNXiRFw",authDomain:"lalaku-league-production.firebaseapp.com",databaseURL:"https://lalaku-league-production-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"lalaku-league-production",storageBucket:"lalaku-league-production.firebasestorage.app",messagingSenderId:"968593060294",appId:"1:968593060294:web:4195d22e629f763b2fc2c7"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
-const ADMIN_UID='d1fRS8iowYebLbu2L1LDcW3GHc22';
+const ADMIN_UID='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3';
 const players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
 function generateRoundRobin(names){const ring=[...names],rounds=[];for(let r=0;r<ring.length-1;r++){const games=[];for(let i=0;i<ring.length/2;i++){let a=ring[i],b=ring[ring.length-1-i];if((r+i)%2===1)[a,b]=[b,a];games.push([a,b]);}rounds.push(games);const fixed=ring[0],rest=ring.slice(1);rest.unshift(rest.pop());ring.splice(0,ring.length,fixed,...rest);}return rounds;}
 const firstRound=generateRoundRobin(players),secondRound=firstRound.map(day=>day.map(([h,a])=>[a,h]));
@@ -141,10 +141,10 @@ function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
 // Login/logout handlers: explicit bindings for both admin controls.
 $('admin-login').addEventListener('click',async()=>{
   const email=$('admin-email').value.trim(),password=$('admin-password').value;
-  if(!email||!password){$('admin-auth-status').textContent='Masukkan email dan kata sandi akun Firebase Testing.';return;}
+  if(!email||!password){$('admin-auth-status').textContent='Masukkan email dan kata sandi akun Firebase Production.';return;}
   const button=$('admin-login');button.disabled=true;$('admin-auth-status').textContent='Sedang memverifikasi akun admin...';
-  try{const credential=await auth.signInWithEmailAndPassword(email,password);if(credential.user&&credential.user.uid===ADMIN_UID){$('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Testing aktif.';}else{$('admin-auth-status').textContent='Login berhasil, tetapi UID bukan admin yang diizinkan. Hak input skor dinonaktifkan.';}}
-  catch(err){$('admin-auth-status').textContent='Login gagal: '+(err.code||err.message)+'. Periksa akun Firebase Testing.';}
+  try{const credential=await auth.signInWithEmailAndPassword(email,password);if(credential.user&&credential.user.uid===ADMIN_UID){$('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Production aktif.';}else{$('admin-auth-status').textContent='Login berhasil, tetapi UID bukan admin yang diizinkan. Hak input skor dinonaktifkan.';}}
+  catch(err){$('admin-auth-status').textContent='Login gagal: '+(err.code||err.message)+'. Periksa akun Firebase Production.';}
   finally{button.disabled=false;}
 });
 $('admin-logout').addEventListener('click',async()=>{
@@ -163,11 +163,11 @@ function computeStandings(){const rows=Object.fromEntries(players.map(p=>[p,{p,m
   // Head-to-head dipakai hanya jika PTS, SG, dan GM sama dalam kelompok yang seri.
   for(let i=0;i<list.length;){let j=i+1;while(j<list.length&&base(list[i],list[j])===0)j++;if(j-i>1){const group=list.slice(i,j),names=new Set(group.map(x=>x.p)),mini=Object.fromEntries(group.map(x=>[x.p,{pts:0,gd:0,gm:0}]));records.filter(s=>names.has(s.home)&&names.has(s.away)).forEach(s=>{const h=mini[s.home],a=mini[s.away];h.gm+=s.homeScore;h.gd+=s.homeScore-s.awayScore;a.gm+=s.awayScore;a.gd+=s.awayScore-s.homeScore;if(s.homeScore>s.awayScore)h.pts+=3;else if(s.homeScore<s.awayScore)a.pts+=3;else{h.pts++;a.pts++;}});group.sort((a,b)=>mini[b.p].pts-mini[a.p].pts||mini[b.p].gd-mini[a.p].gd||mini[b.p].gm-mini[a.p].gm||a.p.localeCompare(b.p));list.splice(i,group.length,...group);}i=j;}
   return list;}
-function renderStandings(){const list=computeStandings();const rows=list.map((r,i)=>`<tr><td>${i+1}</td><td>${r.p}</td><td>${r.main}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gm}</td><td>${r.gk}</td><td>${r.gm-r.gk>0?'+':''}${r.gm-r.gk}</td><td><b>${r.pts}</b></td></tr>`).join('');return `<p class="muted">Klasemen dihitung otomatis dari skor valid yang tersimpan di Firebase Testing.</p><div class="standings-actions"><span class="badge">${playedRecords().length} / 132 pertandingan selesai</span><button class="btn pdf-btn" id="print-standings" type="button">▣ Cetak / Simpan PDF</button></div><div class="standings-wrap"><table class="standings-table"><thead><tr><th>POS</th><th>PEMAIN</th><th>MAIN</th><th>MENANG</th><th>SERI</th><th>KALAH</th><th>GM</th><th>GK</th><th>SG</th><th>POIN</th></tr></thead><tbody>${rows}</tbody></table></div><p class="standings-note">GM = gol memasukkan · GK = gol kemasukan · SG = selisih gol. Urutan klasemen: Poin → SG → GM → Head-to-head (khusus jika Poin, SG, dan GM sama) → Nama.</p>`;}
+function renderStandings(){const list=computeStandings();const rows=list.map((r,i)=>`<tr><td>${i+1}</td><td>${r.p}</td><td>${r.main}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gm}</td><td>${r.gk}</td><td>${r.gm-r.gk>0?'+':''}${r.gm-r.gk}</td><td><b>${r.pts}</b></td></tr>`).join('');return `<p class="muted">Klasemen dihitung otomatis dari skor valid yang tersimpan di Firebase Production.</p><div class="standings-actions"><span class="badge">${playedRecords().length} / 132 pertandingan selesai</span><button class="btn pdf-btn" id="print-standings" type="button">▣ Cetak / Simpan PDF</button></div><div class="standings-wrap"><table class="standings-table"><thead><tr><th>POS</th><th>PEMAIN</th><th>MAIN</th><th>MENANG</th><th>SERI</th><th>KALAH</th><th>GM</th><th>GK</th><th>SG</th><th>POIN</th></tr></thead><tbody>${rows}</tbody></table></div><p class="standings-note">GM = gol memasukkan · GK = gol kemasukan · SG = selisih gol. Urutan klasemen: Poin → SG → GM → Head-to-head (khusus jika Poin, SG, dan GM sama) → Nama.</p>`;}
 function renderSchedule(){const games=(selectedRound===1?firstRound:secondRound)[selectedMatchday-1]||[];return `<p class="muted">12 pemain · 11 matchday per putaran · 6 pertandingan per matchday. Skor yang sudah disimpan ditampilkan otomatis.</p><div class="round-tabs" role="tablist"><button class="round-tab ${selectedRound===1?'active':''}" data-round="1">PUTARAN PERTAMA<small>Leg 1 · 66 pertandingan</small></button><button class="round-tab ${selectedRound===2?'active':''}" data-round="2">PUTARAN KEDUA<small>Leg 2 · 66 pertandingan</small></button></div><h3>${selectedRound===1?'Putaran Pertama':'Putaran Kedua'} · Matchday ${selectedMatchday}</h3><div class="matchday-tabs">${Array.from({length:11},(_,i)=>`<button class="matchday-tab ${selectedMatchday===i+1?'active':''}" data-matchday="${i+1}">Pekan ${i+1}</button>`).join('')}</div><div class="list">${games.map(([a,b],i)=>{const f=fixtureFor(selectedRound,selectedMatchday,i),s=fixtureScore(f);return `<div class="fixture-row"><div class="fixture-team">${a}</div><div><div class="fixture-vs">${s?`<span class="score-display">${s.homeScore} – ${s.awayScore}</span>`:'VS'}</div><span class="badge fixture-status ${s?'played':''}">${s?'SELESAI':'Belum dimainkan'}</span></div><div class="fixture-team">${b}</div></div>`;}).join('')}</div>`;}
 function renderResults(){const records=playedRecords().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));if(!records.length)return '<div class="empty-state">Belum ada pertandingan yang tercatat.</div>';return `<p class="muted">Hasil pertandingan yang memiliki skor valid.</p><div class="result-list">${records.map(s=>`<div class="row-item"><div><b>${s.home} vs ${s.away}</b><div class="muted small">Putaran ${s.round} · Pekan ${s.matchday}</div></div><span class="profile-score">${s.homeScore} – ${s.awayScore}</span></div>`).join('')}</div>`;}
-function renderDashboard(){const records=playedRecords(),leader=computeStandings()[0],next=allFixtures().find(f=>!fixtureScore(f));const latest=[...records].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];const dashboard=$('dashboard-live');if(!dashboard)return;dashboard.innerHTML=`<h2>Ringkasan Liga</h2><p class="muted">Informasi diperbarui otomatis dari Firebase Testing.</p><div class="dashboard-stats"><div class="stat"><span>Jumlah pemain</span><b>12</b></div><div class="stat"><span>Laga selesai</span><b>${records.length}/132</b></div><div class="stat"><span>Pemimpin klasemen</span><b style="font-size:1rem">${records.length?leader.p:'—'}</b></div><div class="stat"><span>Poin pemimpin</span><b>${records.length?leader.pts:0}</b></div></div><div class="row-item"><span>Berikutnya belum dimainkan</span><b>${next?`${next.home} vs ${next.away}`:'Semua laga selesai'}</b></div><div class="row-item"><span>Hasil terbaru</span><b>${latest?`${latest.home} ${latest.homeScore}–${latest.awayScore} ${latest.away}`:'Belum ada hasil'}</b></div>`;}
-function renderPlayerProfile(name){const r=computeStandings().find(x=>x.p===name),history=playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>a.round-b.round||a.matchday-b.matchday||a.index-b.index),form=playerRecentForm(name);return `<button class="btn secondary" data-page="players">← Kembali ke Pemain</button><h2>${name}</h2><p class="muted">Foto pemain akan dipasang pada tahap penyempurnaan visual. Statistik berikut berasal dari skor Firebase Testing.</p><div class="stats"><div class="stat"><span>Poin</span><b>${r.pts}</b></div><div class="stat"><span>Menang / Seri / Kalah</span><b>${r.w} / ${r.d} / ${r.l}</b></div><div class="stat"><span>GM / GK / SG</span><b>${r.gm} / ${r.gk} / ${r.gm-r.gk}</b></div></div><div class="profile-form-row"><span class="profile-form-label">Main: ${r.main} · 5 laga terakhir</span><span class="profile-form-chips" aria-label="Form lima pertandingan terbaru">${form.length?form.map(formChip).join(''):'<span class="form-chip form-empty" title="Belum ada pertandingan">—</span>'}</span></div><h3 class="profile-history">Riwayat Pertandingan</h3>${history.length?history.map(s=>{const h=s.home===name,op=h?s.away:s.home,own=h?s.homeScore:s.awayScore,opp=h?s.awayScore:s.homeScore;return `<div class="row-item"><div><b>${name} vs ${op}</b><div class="muted small">Putaran ${s.round} · Pekan ${s.matchday}</div></div><span class="profile-score">${own} – ${opp}</span></div>`;}).join(''):'<div class="empty-state">Belum ada pertandingan yang tercatat.</div>'}`;}
+function renderDashboard(){const records=playedRecords(),leader=computeStandings()[0],next=allFixtures().find(f=>!fixtureScore(f));const latest=[...records].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];const dashboard=$('dashboard-live');if(!dashboard)return;dashboard.innerHTML=`<h2>Ringkasan Liga</h2><p class="muted">Informasi diperbarui otomatis dari Firebase Production.</p><div class="dashboard-stats"><div class="stat"><span>Jumlah pemain</span><b>12</b></div><div class="stat"><span>Laga selesai</span><b>${records.length}/132</b></div><div class="stat"><span>Pemimpin klasemen</span><b style="font-size:1rem">${records.length?leader.p:'—'}</b></div><div class="stat"><span>Poin pemimpin</span><b>${records.length?leader.pts:0}</b></div></div><div class="row-item"><span>Berikutnya belum dimainkan</span><b>${next?`${next.home} vs ${next.away}`:'Semua laga selesai'}</b></div><div class="row-item"><span>Hasil terbaru</span><b>${latest?`${latest.home} ${latest.homeScore}–${latest.awayScore} ${latest.away}`:'Belum ada hasil'}</b></div>`;}
+function renderPlayerProfile(name){const r=computeStandings().find(x=>x.p===name),history=playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>a.round-b.round||a.matchday-b.matchday||a.index-b.index),form=playerRecentForm(name);return `<button class="btn secondary" data-page="players">← Kembali ke Pemain</button><h2>${name}</h2><p class="muted">Foto pemain akan dipasang pada tahap penyempurnaan visual. Statistik berikut berasal dari skor Firebase Production.</p><div class="stats"><div class="stat"><span>Poin</span><b>${r.pts}</b></div><div class="stat"><span>Menang / Seri / Kalah</span><b>${r.w} / ${r.d} / ${r.l}</b></div><div class="stat"><span>GM / GK / SG</span><b>${r.gm} / ${r.gk} / ${r.gm-r.gk}</b></div></div><div class="profile-form-row"><span class="profile-form-label">Main: ${r.main} · 5 laga terakhir</span><span class="profile-form-chips" aria-label="Form lima pertandingan terbaru">${form.length?form.map(formChip).join(''):'<span class="form-chip form-empty" title="Belum ada pertandingan">—</span>'}</span></div><h3 class="profile-history">Riwayat Pertandingan</h3>${history.length?history.map(s=>{const h=s.home===name,op=h?s.away:s.home,own=h?s.homeScore:s.awayScore,opp=h?s.awayScore:s.homeScore;return `<div class="row-item"><div><b>${name} vs ${op}</b><div class="muted small">Putaran ${s.round} · Pekan ${s.matchday}</div></div><span class="profile-score">${own} – ${opp}</span></div>`;}).join(''):'<div class="empty-state">Belum ada pertandingan yang tercatat.</div>'}`;}
 function playerRecentForm(name){return playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)||b.round-a.round||b.matchday-a.matchday||b.index-a.index).slice(0,5).map(s=>{const home=s.home===name,own=home?s.homeScore:s.awayScore,opp=home?s.awayScore:s.homeScore;return own>opp?'M':own<opp?'K':'S';});}
 function formChip(result){const cls=result==='M'?'form-win':result==='K'?'form-loss':'form-draw';const label=result==='M'?'Menang':result==='K'?'Kalah':'Seri';return `<span class="form-chip ${cls}" title="${label}" aria-label="${label}">${result}</span>`;}
 function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat statistik dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>`<button class="player-card" data-player="${p}"><span class="player-card-art"><span class="player-shield">LALAKU · S2</span><span class="player-silhouette" aria-hidden="true"></span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON 2</small></span></button>`).join('')}</div>`;}
@@ -175,88 +175,6 @@ function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(car
 function showDashboard(){currentPage='dashboard';currentProfile=null;setActiveCard('dashboard');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});renderDashboard();}
 function openPage(page){if(page==='matches')page='schedule';currentPage=page;currentProfile=null;if(page==='dashboard'){showDashboard();return;}setActiveCard(page);home.classList.add('hidden');detail.classList.remove('hidden');const titles={schedule:'Jadwal Pertandingan',standings:'Klasemen Sementara',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season 2 — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>12</b></div><div class="stat"><span>Matchday</span><b>22</b></div><div class="stat"><span>Total laga</span><b>132</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu 11 lawan sebanyak dua kali. Setiap putaran terdiri dari 11 matchday, enam pertandingan per matchday, dengan kandang dan tandang dibalik pada pertemuan kedua.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="dashboard">← Kembali ke Dashboard</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;window.scrollTo({top:0,behavior:'smooth'});}
 function openPlayer(name){currentPage='profile';currentProfile=name;setActiveCard('players');home.classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=renderPlayerProfile(name);window.scrollTo({top:0,behavior:'smooth'});}
-
-/* SMART BACK NAVIGATION + SCROLL RESTORATION
-   Hanya mengelola riwayat UI; tidak menyentuh Firebase atau data pertandingan. */
-const LALAKU_HISTORY_KEY='lalakuLeagueNavigation';
-try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(_){}
-function lalakuRouteSnapshot(){
-  return {
-    app:LALAKU_HISTORY_KEY,
-    page:currentPage||'dashboard',
-    profile:currentProfile||null,
-    scrollY:Math.max(0,window.scrollY||window.pageYOffset||0),
-    round:selectedRound,
-    matchday:selectedMatchday
-  };
-}
-function lalakuSaveCurrentPosition(){
-  const state=history.state;
-  if(state&&state.app===LALAKU_HISTORY_KEY){
-    history.replaceState({...state,...lalakuRouteSnapshot()},'',location.href);
-  }
-}
-function lalakuNavigatePage(page){
-  lalakuSaveCurrentPosition();
-  const normalized=page==='matches'?'schedule':page;
-  history.pushState({
-    app:LALAKU_HISTORY_KEY,page:normalized,profile:null,scrollY:0,
-    round:selectedRound,matchday:selectedMatchday
-  },'',location.href);
-  openPage(page);
-}
-function lalakuNavigatePlayer(name){
-  lalakuSaveCurrentPosition();
-  history.pushState({
-    app:LALAKU_HISTORY_KEY,page:'profile',profile:name,scrollY:0,
-    round:selectedRound,matchday:selectedMatchday
-  },'',location.href);
-  openPlayer(name);
-}
-function lalakuRestoreState(state){
-  if(!state||state.app!==LALAKU_HISTORY_KEY)return;
-  selectedRound=Number(state.round)||1;
-  selectedMatchday=Number(state.matchday)||1;
-  if(state.page==='profile'&&state.profile)openPlayer(state.profile);
-  else if(state.page==='dashboard')showDashboard();
-  else openPage(state.page||'dashboard');
-  const y=Math.max(0,Number(state.scrollY)||0);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    window.scrollTo({top:y,left:0,behavior:'auto'});
-  }));
-}
-history.replaceState({
-  app:LALAKU_HISTORY_KEY,page:'dashboard',profile:null,scrollY:0,
-  round:selectedRound,matchday:selectedMatchday,root:true
-},'',location.href);
-/* Guard berada satu langkah di atas dashboard agar Back di halaman utama
-   dapat meminta konfirmasi sebelum meninggalkan website. */
-history.pushState({
-  app:LALAKU_HISTORY_KEY,page:'dashboard',profile:null,scrollY:0,
-  round:selectedRound,matchday:selectedMatchday,guard:true
-},'',location.href);
-window.addEventListener('popstate',event=>{
-  const state=event.state;
-  if(!state||state.app!==LALAKU_HISTORY_KEY)return;
-  if(state.guard){
-    lalakuRestoreState(state);
-    return;
-  }
-  if(state.root||state.page==='dashboard'){
-    const leave=window.confirm('Keluar dari website Lalaku League Season 2?');
-    if(leave){
-      history.back();
-    }else{
-      history.pushState({
-        app:LALAKU_HISTORY_KEY,page:'dashboard',profile:null,scrollY:0,
-        round:selectedRound,matchday:selectedMatchday,guard:true
-      },'',location.href);
-    }
-    return;
-  }
-  lalakuRestoreState(state);
-});
-
 function refreshCurrentPage(){if(currentPage==='dashboard')renderDashboard();else if(currentPage==='profile'&&currentProfile)detail.innerHTML=renderPlayerProfile(currentProfile);else openPage(currentPage);}
 let adminRound=1,adminMatchday=1,adminFixtureIndex=0;
 function renderAdminFixtures(){
@@ -286,32 +204,18 @@ $('admin-score-panel').addEventListener('click',async e=>{
   if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('admin-save-status').textContent=`Masukkan dua skor bulat 0 atau lebih untuk ${homeName} vs ${awayName}.`;return;}
   const record={matchId:id,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
   $('admin-save-status').textContent=`Menyimpan ${homeName} vs ${awayName}...`;
-  try{await db.ref('lalakuLeagueSeason2/matches/'+id).set(record);scores[id]=record;$('admin-save-status').textContent=`Skor berhasil disimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Data Testing diperbarui.`;renderAll();renderAdminFixtures();}
-  catch(err){$('admin-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Testing.';}
+  try{await db.ref('lalakuLeagueSeason2/matches/'+id).set(record);scores[id]=record;$('admin-save-status').textContent=`Skor berhasil disimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Data Production diperbarui.`;renderAll();renderAdminFixtures();}
+  catch(err){$('admin-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
 });
 $('admin-reload').addEventListener('click',async()=>{if(!isAdmin())return;$('admin-save-status').textContent='Memuat ulang skor...';try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');scores=snap.val()||{};renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
 function renderAll(){renderDashboard();if(currentPage!=='dashboard')refreshCurrentPage();}
-document.addEventListener('click',e=>{
-  if(e.target.closest('#print-standings')){window.print();return;}
-  const rb=e.target.closest('[data-round]');
-  if(rb){lalakuSaveCurrentPosition();selectedRound=Number(rb.dataset.round);refreshCurrentPage();return;}
-  const mb=e.target.closest('[data-matchday]');
-  if(mb){lalakuSaveCurrentPosition();selectedMatchday=Number(mb.dataset.matchday);refreshCurrentPage();return;}
-  const pb=e.target.closest('[data-page]');
-  if(pb){
-    const target=pb.dataset.page;
-    if(currentPage==='profile'&&target==='players'){history.back();return;}
-    lalakuNavigatePage(target);return;
-  }
-  const player=e.target.closest('[data-player]');
-  if(player){lalakuNavigatePlayer(player.dataset.player);return;}
-});
+document.addEventListener('click',e=>{if(e.target.closest('#print-standings')){window.print();return;}const rb=e.target.closest('[data-round]');if(rb){selectedRound=Number(rb.dataset.round);refreshCurrentPage();return;}const mb=e.target.closest('[data-matchday]');if(mb){selectedMatchday=Number(mb.dataset.matchday);refreshCurrentPage();return;}const pb=e.target.closest('[data-page]');if(pb){openPage(pb.dataset.page);return;}const player=e.target.closest('[data-player]');if(player){openPlayer(player.dataset.player);return;}});
 $('notificationButton').addEventListener('click',()=>alert('Notifikasi belum aktif.'));
 renderAdminFixtures();
 if(scheduleIssues.length)console.error('Validasi jadwal:',scheduleIssues);else console.info('Validasi jadwal: 132 fixture valid.');
-auth.onAuthStateChanged(user=>{const admin=isAdmin(user);$('admin-score-panel').classList.toggle('hidden',!admin);if(admin)renderAdminFixtures();$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Testing aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
+auth.onAuthStateChanged(user=>{const admin=isAdmin(user);$('admin-score-panel').classList.toggle('hidden',!admin);if(admin)renderAdminFixtures();$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
 // Public read listener: visitor and admin see the same saved match records.
-db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{scores=snap.val()||{};renderAll();if(isAdmin())renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Testing: '+(err.code||err.message);});
+db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{scores=snap.val()||{};renderAll();if(isAdmin())renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Production: '+(err.code||err.message);});
 showDashboard();
 </script>
 </body></html>
