@@ -2537,6 +2537,53 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 }
 @media(prefers-reduced-motion:reduce){#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{animation:none!important}}
 </style>
+<style id="ll-home-bangyar-overlay-fix">
+/* BangYAR.ai adalah overlay dekoratif di atas area hero; tidak mengambil ruang layout. */
+#home{position:relative!important}
+#home>#llBangYarAssistant.ll-home-assistant{
+  position:absolute!important;top:8px!important;right:10px!important;left:auto!important;bottom:auto!important;
+  z-index:35!important;width:min(190px,43vw)!important;max-width:190px!important;
+  margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-end!important;gap:2px!important;pointer-events:none!important;
+  background:transparent!important;isolation:isolate!important;overflow:visible!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-bubble{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:8px 9px!important;box-sizing:border-box!important;
+  border:1px solid rgba(190,220,247,.72)!important;border-radius:14px!important;
+  color:#f4f8ff!important;background:linear-gradient(145deg,rgba(35,66,96,.76),rgba(8,25,45,.82))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%)!important;backdrop-filter:blur(14px) saturate(145%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 7px 20px rgba(0,0,0,.3),0 0 12px rgba(125,190,235,.13)!important;
+  line-height:1.35!important;cursor:default!important;pointer-events:none!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-bubble:after{
+  content:""!important;position:absolute!important;left:50%!important;right:auto!important;
+  bottom:-7px!important;width:12px!important;height:12px!important;
+  transform:translateX(-50%) rotate(45deg)!important;background:rgba(12,31,52,.88)!important;
+  border-right:1px solid rgba(190,220,247,.72)!important;border-bottom:1px solid rgba(190,220,247,.72)!important;
+  border-left:0!important;border-top:0!important;
+}
+#home>#llBangYarAssistant .ll-assistant-tag{display:block!important;margin-bottom:4px!important;color:#d9eaff!important;font-size:7px!important;font-weight:900!important;letter-spacing:.09em!important}
+#home>#llBangYarAssistant .ll-home-assistant-score{display:block!important;color:#f4f7fc!important;font-size:9px!important;line-height:1.4!important;white-space:pre-line!important;overflow-wrap:anywhere!important}
+#home>#llBangYarAssistant .ll-home-assistant-hint{display:block!important;margin-top:3px!important;color:#a9c9e8!important;font-size:7px!important;text-align:right!important}
+#home>#llBangYarAssistant .ll-home-assistant-mascot{
+  display:grid!important;place-items:center!important;width:64px!important;height:70px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;pointer-events:none!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-mascot img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(24,161,255,.2))!important;
+  animation:llAssistantFloat 4.6s ease-in-out infinite!important;
+}
+@media(max-width:560px){
+  #home>#llBangYarAssistant.ll-home-assistant{top:7px!important;right:7px!important;width:min(174px,44vw)!important}
+  #home>#llBangYarAssistant .ll-home-assistant-bubble{padding:7px 8px!important;border-radius:13px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-score{font-size:8px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-mascot{width:58px!important;height:62px!important}
+}
+@media(prefers-reduced-motion:reduce){#home>#llBangYarAssistant .ll-home-assistant-mascot img{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="ll-testing-ribbon" role="status" aria-label="Portal pengujian">🧪 MODE TESTING <span>BUKAN PRODUCTION</span></div>
@@ -2574,21 +2621,15 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
         <button class="ll-nav-link" data-page="info"><span>Informasi</span></button>
         <button class="ll-admin-link" id="ll-admin-jump" type="button" aria-label="Masuk ke panel administrator"><span class="ll-admin-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" role="img" aria-hidden="true"><path d="M16 2.8 27 7v8.1c0 7.1-4.6 11.8-11 14.1C9.6 26.9 5 22.2 5 15.1V7l11-4.2Z"/><circle cx="16" cy="12" r="3.1"/><path d="M10.5 21c.8-3 2.7-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span><span class="ll-admin-label">ADMIN</span><span class="ll-admin-login-text">LOGIN</span></button>
       </nav>
-      <aside class="ll-league-assistant ll-home-assistant" id="llBangYarAssistant" aria-label="BangYAR.ai · Informasi skor terbaru">
-        <button type="button" class="ll-assistant-bubble ll-home-assistant-bubble" id="llAssistantGreeting" aria-label="Lihat pembaruan skor pertandingan">
+      <aside class="ll-league-assistant ll-home-assistant" id="llBangYarAssistant" aria-label="BangYAR.ai · Update skor pertandingan">
+        <div class="ll-assistant-bubble ll-home-assistant-bubble" aria-live="polite">
           <span class="ll-assistant-tag">BANGYAR.AI · UPDATE SKOR</span>
           <span class="ll-home-assistant-score" id="llAssistantScoreMessage">Memuat informasi skor terbaru...</span>
-          <span class="ll-home-assistant-hint">UPDATE PERTANDINGAN</span>
-        </button>
-        <button type="button" class="ll-home-assistant-mascot" id="llAssistantOpen" aria-label="Buka percakapan BangYAR.ai">
-          <img src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/assets/bangyar-ai-mascot.webp" alt="Maskot BangYAR.ai" loading="lazy">
-        </button>
-        <section class="ll-assistant-chat" id="llAssistantChat" aria-label="Percakapan BangYAR.ai" hidden>
-          <header><div><b>BangYAR.ai</b><small>Asisten Lalaku League · Online</small></div><button type="button" id="llAssistantClose" aria-label="Tutup chat">×</button></header>
-          <div class="ll-assistant-chat-body" id="llAssistantChatBody"><div class="ll-chat-line bot">Halo! 👋 Saya BangYAR.ai. Saya bisa membantu melihat skor terbaru, progres pertandingan, klasemen, jadwal, dan statistik pemain Season 3.</div></div>
-          <form id="llAssistantChatForm"><input id="llAssistantChatInput" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" aria-label="Tulis pertanyaan"><button type="submit" aria-label="Kirim pesan">➤</button></form>
-          <small class="ll-assistant-note">Jawaban berdasarkan data resmi Lalaku League Testing.</small>
-        </section>
+          <span class="ll-home-assistant-hint">PEMBARUAN PERTANDINGAN</span>
+        </div>
+        <div class="ll-home-assistant-mascot" aria-hidden="true">
+          <img src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/assets/bangyar-ai-mascot.webp" alt="" loading="lazy">
+        </div>
       </aside>
 
       <section class="ll-hero ll-reference-hero" aria-label="Galeri Juara Lalaku League Season 1 sampai Season 3">
