@@ -337,6 +337,57 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
  .ll-info-assistant-cta{background:transparent!important;padding:4px 5px!important}
 }
 
+
+/* BangYAR.ai final alignment — centered speech tail + fully transparent ask button */
+.ll-info-assistant-bubble{
+  border-color:rgba(190,220,247,.72)!important;
+  background:linear-gradient(145deg,rgba(35,66,96,.60),rgba(8,25,45,.70))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+  backdrop-filter:blur(14px) saturate(140%)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18),0 0 12px rgba(125,190,235,.14)!important;
+}
+.ll-info-assistant-bubble:after{
+  left:50%!important;
+  right:auto!important;
+  bottom:-9px!important;
+  width:16px!important;height:16px!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  background:rgba(14,34,56,.88)!important;
+  border-right:1px solid rgba(190,220,247,.72)!important;
+  border-bottom:1px solid rgba(190,220,247,.72)!important;
+  border-left:0!important;border-top:0!important;
+  box-shadow:3px 3px 5px rgba(0,0,0,.08)!important;
+}
+.ll-info-assistant-cta,
+.ll-info-assistant-cta:hover,
+.ll-info-assistant-cta:focus,
+.ll-info-assistant-cta:active{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.ll-info-assistant-cta:before,
+.ll-info-assistant-cta:after{
+  content:none!important;display:none!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+}
+.ll-info-assistant-cta{
+  padding:4px 6px!important;
+  min-height:0!important;
+}
+.ll-info-chat-icon{
+  background:rgba(174,211,245,.08)!important;
+  border:1px solid rgba(213,235,255,.72)!important;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.14),0 0 8px rgba(92,177,237,.12)!important;
+}
+@media(max-width:430px){
+ .ll-info-assistant-bubble:after{left:50%!important;right:auto!important}
+ .ll-info-assistant-cta{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 5px!important}
+}
+
 </style>
 <style id="ll-reference-redesign">
 /* Exact composition pass based on the approved Lalaku League reference image */
