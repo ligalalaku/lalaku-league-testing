@@ -2512,7 +2512,7 @@ function updateSeasonHome(archiveScores=null){
   if(list)list.innerHTML='<li><i>✓</i> Arsip pertandingan Season 2 terhubung ke Database Production</li><li><i>✓</i> Format kompetisi dua putaran · 132 pertandingan</li><li><i>✓</i> '+records.length+' pertandingan dengan skor tersimpan</li>';
   if(wait)wait.textContent='Season 2 · Arsip kompetisi selesai';
  }else{
-  const records=Object.values(archiveScores||season3Scores||{}).filter(x=>x&&x.status==='played'&&Number.isFinite(Number(x.homeScore))&&Number.isFinite(Number(x.awayScore)));
+  const records=Object.values(season3Scores||{}).filter(x=>x&&x.status==='played'&&Number.isFinite(Number(x.homeScore))&&Number.isFinite(Number(x.awayScore)));
   set('ll-stat-players','15');set('ll-stat-total-matches',records.length+' / 210');set('ll-stat-season-status','Dari 210 pertandingan');set('ll-match-status','PERSIAPAN');
   set('ll-match-empty-title',records.length?'Pertandingan Season 3 mulai tercatat':'Jadwal Season 3 sudah tersedia');
   set('ll-match-empty-description',records.length?'Season 3 memiliki '+records.length+' pertandingan dengan skor tersimpan. Jadwal, klasemen, dan profil pemain diperbarui otomatis.':'Jadwal 15 pemain sudah disusun: 15 pekan per putaran, 7 pertandingan setiap pekan, dan satu pemain istirahat. Skor akan tampil setelah admin memasukkannya.');
