@@ -7002,8 +7002,8 @@ document.addEventListener('focusin',e=>{
 (function(){
  function init(){
   const g=document.getElementById('llBangYarAssistant');
-  if(!g||g.dataset.groupDragReady==='v4')return;
-  g.dataset.groupDragReady='v4';
+  if(!g||g.dataset.groupDragReady==='v5')return;
+  g.dataset.groupDragReady='v5';
   document.body.appendChild(g);
   g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
   /* Prevent Android Chrome's native long-press context menu on this widget. */
@@ -7011,7 +7011,7 @@ document.addEventListener('focusin',e=>{
    g.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();return false;});
   });
 
-  const key='lalakuAssistantViewportPositionV4';
+  const key='lalakuAssistantViewportPositionV5';
   let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   function setPos(l,t,save){
@@ -7196,4 +7196,46 @@ document.addEventListener('focusin',e=>{
 #llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag,
 #llBangYarAssistant.ll-home-assistant .ll-home-assistant-score,
 #llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{color:#d5e9dc!important}
+</style>
+
+<style id="ll-home-assistant-approved-anchor-final-v1">
+/* Approved composition: keep the mascot at the viewport center; bubble grows downward only. */
+#llBangYarAssistant.ll-home-assistant{
+ position:fixed!important;left:50%!important;top:50%!important;
+ right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+ width:320px!important;max-width:calc(100vw - 24px)!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;
+ overflow:visible!important;pointer-events:auto!important;touch-action:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ position:relative!important;z-index:2!important;align-self:center!important;
+ margin:0!important;flex:0 0 auto!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ position:absolute!important;z-index:3!important;top:-9px!important;
+ left:auto!important;right:calc(50% + 75px)!important;
+ width:min(255px,calc(100vw - 120px))!important;max-width:none!important;
+ min-height:0!important;height:auto!important;max-height:none!important;
+ box-sizing:border-box!important;overflow:visible!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{
+ display:block!important;height:auto!important;min-height:0!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble *,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{
+ color:#d5e9dc!important;
+}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  right:calc(50% + 68px)!important;width:min(230px,calc(100vw - 108px))!important;
+  top:-5px!important;
+ }
+}
 </style>
