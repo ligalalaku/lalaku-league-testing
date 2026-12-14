@@ -7000,70 +7000,57 @@ document.addEventListener('focusin',e=>{
 </style>
 <script id="ll-home-assistant-group-drag-v1-script">
 (function(){
-  function init(){
-    const group=document.getElementById('llBangYarAssistant');
-    if(!group||group.dataset.groupDragReady==='v3')return;
-    group.dataset.groupDragReady='v3';
-    /* Put the assistant directly under body so fixed positioning is independent
-       of the hero/home layout and cannot push or be clipped by page sections. */
-    if(group.parentElement!==document.body)document.body.appendChild(group);
-    group.setAttribute('aria-label','ASISTEN LIGA · Update skor pertandingan');
-    group.setAttribute('title','Tekan dan tahan sebentar, lalu geser untuk memindahkan');
-    const key='lalakuAssistantViewportPositionV3';
-    let timer=null,pid=null,x0=0,y0=0,left0=0,top0=0,dragging=false,moved=false;
-    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-    function place(left,top,save){
-      const maxL=Math.max(0,innerWidth-group.offsetWidth);
-      const maxT=Math.max(0,innerHeight-group.offsetHeight);
-      left=clamp(left,0,maxL);top=clamp(top,0,maxT);
-      group.style.left=left+'px';group.style.top=top+'px';
-      group.style.right='auto';group.style.bottom='auto';
-      group.style.transform='none';
-      if(save){try{localStorage.setItem(key,JSON.stringify({left,top}));}catch(e){}}
-    }
-    let saved=null;
-    try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
-    if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){
-      place(saved.left,saved.top,false);
-    }else{
-      place(innerWidth-group.offsetWidth-12,(innerHeight-group.offsetHeight)/2,false);
-    }
-    group.addEventListener('pointerdown',function(e){
-      if(e.button!==undefined&&e.button!==0)return;
-      if(!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
-      if(pid!==null)return;
-      pid=e.pointerId;x0=e.clientX;y0=e.clientY;
-      const r=group.getBoundingClientRect();left0=r.left;top0=r.top;
-      dragging=false;moved=false;
-      group.classList.add('ll-assistant-drag-ready');
-      try{group.setPointerCapture(pid);}catch(err){}
-      timer=setTimeout(function(){
-        if(pid===e.pointerId){dragging=true;group.classList.add('ll-assistant-dragging');}
-      },350);
-      e.preventDefault();
-    },{passive:false});
-    group.addEventListener('pointermove',function(e){
-      if(pid!==e.pointerId)return;
-      const dx=e.clientX-x0,dy=e.clientY-y0;
-      if(Math.hypot(dx,dy)>8)moved=true;
-      if(!dragging&&moved){clearTimeout(timer);group.classList.remove('ll-assistant-drag-ready');return;}
-      if(dragging){e.preventDefault();place(left0+dx,top0+dy,false);}
-    },{passive:false});
-    function finish(e){
-      if(pid!==e.pointerId)return;
-      clearTimeout(timer);
-      if(dragging){const r=group.getBoundingClientRect();place(r.left,r.top,true);}
-      pid=null;dragging=false;
-      group.classList.remove('ll-assistant-drag-ready','ll-assistant-dragging');
-    }
-    group.addEventListener('pointerup',finish);
-    group.addEventListener('pointercancel',finish);
-    addEventListener('resize',function(){
-      const r=group.getBoundingClientRect();place(r.left,r.top,true);
-    });
+ function init(){
+  const g=document.getElementById('llBangYarAssistant');
+  if(!g||g.dataset.groupDragReady==='v4')return;
+  g.dataset.groupDragReady='v4';
+  document.body.appendChild(g);
+  g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
+  const key='lalakuAssistantViewportPositionV4';
+  let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function setPos(l,t,save){
+   l=clamp(l,8,Math.max(8,innerWidth-g.offsetWidth-8));
+   t=clamp(t,8,Math.max(8,innerHeight-g.offsetHeight-8));
+   g.style.setProperty('left',l+'px','important');
+   g.style.setProperty('top',t+'px','important');
+   g.style.setProperty('right','auto','important');
+   g.style.setProperty('bottom','auto','important');
+   g.style.setProperty('transform','none','important');
+   if(save)try{localStorage.setItem(key,JSON.stringify({l,t}));}catch(e){}
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-  new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
+  let p=null;try{p=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(p&&Number.isFinite(p.l)&&Number.isFinite(p.t))setPos(p.l,p.t,false);
+   else setPos((innerWidth-g.offsetWidth)/2,(innerHeight-g.offsetHeight)/2,false);
+  }));
+  g.addEventListener('pointerdown',e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   if(!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
+   pid=e.pointerId;x0=e.clientX;y0=e.clientY;
+   const r=g.getBoundingClientRect();l0=r.left;t0=r.top;drag=false;moved=false;
+   try{g.setPointerCapture(pid)}catch(err){}
+   timer=setTimeout(()=>{if(pid===e.pointerId){drag=true;g.classList.add('ll-assistant-dragging')}},300);
+   e.preventDefault();
+  },{passive:false});
+  g.addEventListener('pointermove',e=>{
+   if(pid!==e.pointerId)return;
+   const dx=e.clientX-x0,dy=e.clientY-y0;
+   if(Math.hypot(dx,dy)>8)moved=true;
+   if(!drag&&moved){clearTimeout(timer);return}
+   if(drag){e.preventDefault();setPos(l0+dx,t0+dy,false)}
+  },{passive:false});
+  function finish(e){
+   if(pid!==e.pointerId)return;
+   clearTimeout(timer);
+   if(drag){const r=g.getBoundingClientRect();setPos(r.left,r.top,true)}
+   pid=null;drag=false;g.classList.remove('ll-assistant-dragging');
+  }
+  g.addEventListener('pointerup',finish);g.addEventListener('pointercancel',finish);
+  addEventListener('resize',()=>{const r=g.getBoundingClientRect();setPos(r.left,r.top,true)});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 
@@ -7111,5 +7098,34 @@ document.addEventListener('focusin',e=>{
 #llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important}
 #llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
   pointer-events:none!important;-webkit-user-drag:none!important;user-select:none!important;
+}
+</style>
+
+<style id="ll-home-assistant-viewport-drag-v4">
+#llBangYarAssistant.ll-home-assistant{
+ position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:min(320px,82vw)!important;max-width:320px!important;
+ z-index:2147483647!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;
+ pointer-events:auto!important;touch-action:none!important;overflow:visible!important;
+ user-select:none!important;-webkit-user-select:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ width:100%!important;max-width:none!important;padding:13px 15px!important;
+ font-size:13px!important;line-height:1.5!important;border-radius:16px!important;
+ pointer-events:auto!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag{font-size:10px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{font-size:12px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{font-size:9px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ width:138px!important;height:152px!important;flex:0 0 152px!important;
+ margin:0!important;pointer-events:auto!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important;filter:drop-shadow(0 0 10px rgba(236,194,93,.6))}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+ width:100%!important;height:100%!important;pointer-events:none!important;
+ -webkit-user-drag:none!important;user-select:none!important;
 }
 </style>
