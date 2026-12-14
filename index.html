@@ -3672,6 +3672,12 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 </style>
 
+<style id="ll-season2-to-mainportal-transition">
+/* Fade In + Slide Up transition: Season 2 champion photo -> Main Portal photo */
+.ll-champion-fade-slide-layer{position:absolute;inset:0;z-index:9;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:translateY(34px);animation:llChampionFadeSlideUp .95s cubic-bezier(.2,.72,.25,1) forwards;pointer-events:none}
+@keyframes llChampionFadeSlideUp{0%{opacity:0;transform:translateY(34px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.ll-champion-fade-slide-layer{animation:none;opacity:1;transform:none}}
+</style>
 <script id="ll-champion-carousel-runtime">
 (function(){
  function init(box){
@@ -3687,13 +3693,10 @@ html,body{max-width:100%;overflow-x:hidden}
    if(!target||target.style.display==='none')return;
    busy=true;const source=target.currentSrc||target.src;
    if(active===1&&next===2){
-    const layer=document.createElement('div');layer.className='ll-champion-cube-layer';layer.setAttribute('aria-hidden','true');
-    const outgoing=document.createElement('div');outgoing.className='ll-champion-cube-face ll-champion-cube-out';
-    outgoing.style.backgroundImage='url("'+(slides[active].currentSrc||slides[active].src).replace(/"/g,'%22')+'")';
-    const incoming=document.createElement('div');incoming.className='ll-champion-cube-face ll-champion-cube-in';
-    incoming.style.backgroundImage='url("'+source.replace(/"/g,'%22')+'")';
-    layer.append(outgoing,incoming);box.appendChild(layer);
-    window.setTimeout(()=>{slides[active].classList.remove('is-active');target.classList.add('is-active');layer.remove();active=next;busy=false;},1000);return;
+    const layer=document.createElement('div');layer.className='ll-champion-fade-slide-layer';layer.setAttribute('aria-hidden','true');
+    layer.style.backgroundImage='url("'+source.replace(/"/g,'%22')+'")';
+    box.appendChild(layer);
+    window.setTimeout(()=>{slides[active].classList.remove('is-active');target.classList.add('is-active');layer.remove();active=next;busy=false;},950);return;
    }
    const layer=document.createElement('div');layer.className='ll-champion-mosaic-layer';layer.setAttribute('aria-hidden','true');
    const cols=12,rows=5;
