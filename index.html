@@ -6333,6 +6333,83 @@ document.addEventListener('focusin',e=>{
  .ll-info-mascot-wrap{bottom:44px!important;height:150px!important}
  .ll-info-assistant-cta{font-size:.62rem!important}
 }
+
+/* BangYAR.ai layout v3 — fixed mascot, bubble bottom-anchored to adapt naturally */
+.ll-info-feature-layout{
+ grid-template-columns:minmax(0,1.8fr) minmax(205px,.92fr)!important;
+ align-items:stretch!important;
+}
+.ll-info-assistant{
+ --ll-mascot-height:clamp(250px,29vw,300px);
+ --ll-mascot-bottom:58px;
+ position:relative!important;display:block!important;align-self:stretch!important;
+ height:100%!important;min-height:0!important;box-sizing:border-box!important;
+ padding:0 3px!important;overflow:visible!important;
+}
+.ll-info-assistant-bubble{
+ position:absolute!important;top:auto!important;bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 9px)!important;
+ left:3px!important;right:3px!important;width:auto!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:43%!important;
+ margin:0!important;overflow-y:auto!important;box-sizing:border-box!important;
+ z-index:4!important;
+}
+.ll-info-assistant-bubble:after{z-index:-1!important}
+.ll-info-mascot-wrap{
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:var(--ll-mascot-bottom)!important;height:var(--ll-mascot-height)!important;
+ min-height:0!important;width:100%!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ overflow:visible!important;
+}
+.ll-info-mascot{
+ position:relative!important;z-index:1!important;
+ display:block!important;width:100%!important;max-width:260px!important;
+ height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ animation:none!important;transform:none!important;
+}
+.ll-info-assistant-cta{
+ position:absolute!important;left:50%!important;bottom:2px!important;
+ transform:translateX(-50%)!important;margin:0!important;
+ width:min(96%,255px)!important;max-width:100%!important;
+ white-space:nowrap!important;z-index:5!important;
+}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{transform:translateX(-50%)!important}
+@media(max-width:760px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.8fr) minmax(185px,.92fr)!important;
+  gap:9px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(220px,35vw,250px);
+  --ll-mascot-bottom:54px;
+  padding:0 1px!important;
+ }
+ .ll-info-assistant-bubble{
+  left:1px!important;right:1px!important;max-height:43%!important;
+  bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 8px)!important;
+ }
+ .ll-info-mascot{max-width:230px!important}
+ .ll-info-assistant-cta{bottom:1px!important;width:96%!important;padding:7px 8px!important}
+}
+@media(max-width:430px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.5fr) minmax(150px,.82fr)!important;
+  gap:7px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(205px,58vw,235px);
+  --ll-mascot-bottom:48px;
+ }
+ .ll-info-assistant-bubble{
+  max-height:42%!important;
+  bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 7px)!important;
+  padding:9px 9px!important;font-size:.64rem!important;
+ }
+ .ll-info-mascot{max-width:190px!important}
+ .ll-info-assistant-cta{font-size:.64rem!important;padding:5px 5px!important;gap:5px!important}
+ .ll-info-chat-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+}
 </style>
 <script id="ll-bangyar-chat-runtime">
 (function(){
