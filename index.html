@@ -482,6 +482,40 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
  .ll-info-assistant-bubble:before{animation:none!important}
 }
 
+
+/* FINAL RESTORE: return to the clean glass speech bubble, with a larger centered curved tail */
+.ll-info-assistant{background:transparent!important;box-shadow:none!important}
+.ll-info-assistant-bubble{
+ border:1.5px solid rgba(183,220,255,.78)!important;
+ border-radius:21px!important;
+ background:linear-gradient(145deg,rgba(19,45,73,.91),rgba(5,19,37,.94))!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.38),0 0 9px rgba(104,190,255,.22),inset 0 1px rgba(255,255,255,.16)!important;
+}
+.ll-info-assistant-bubble:after{
+ content:""!important;position:absolute!important;
+ left:50%!important;bottom:-15px!important;
+ width:29px!important;height:24px!important;
+ background:linear-gradient(145deg,rgba(15,39,65,.98),rgba(6,21,40,.98))!important;
+ border-right:1.5px solid rgba(183,220,255,.82)!important;
+ border-bottom:1.5px solid rgba(183,220,255,.82)!important;
+ border-radius:0 0 17px 3px!important;
+ transform:translateX(-50%) rotate(34deg) skewX(-8deg)!important;
+ z-index:1!important;
+ filter:drop-shadow(2px 3px 2px rgba(0,0,0,.22))!important;
+}
+.ll-info-assistant-bubble .ll-assistant-tag,
+.ll-info-assistant-bubble .ll-assistant-message,
+.ll-info-assistant-bubble .ll-assistant-dots{position:relative!important;z-index:2!important}
+.ll-info-assistant-cta,
+.ll-info-assistant-cta:hover,
+.ll-info-assistant-cta:active,
+.ll-info-assistant-cta:focus{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;box-shadow:none!important;
+}
+.ll-info-assistant-cta:before,.ll-info-assistant-cta:after{content:none!important;display:none!important}
+.ll-info-chat-icon{background:transparent!important;border:0!important;box-shadow:none!important}
+
 </style>
 <style id="ll-reference-redesign">
 /* Exact composition pass based on the approved Lalaku League reference image */
