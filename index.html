@@ -7189,3 +7189,39 @@ document.addEventListener('focusin',e=>{
  }
 }
 </style>
+
+<style id="ll-home-assistant-fixed-bubble-anchor-v1">
+/* Keep the speech bubble's top-left anchor fixed while its content grows downward. */
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  position:absolute!important;
+  top:-9px!important;
+  right:calc(50% + 75px)!important;
+  left:auto!important;
+  height:auto!important;
+  min-height:145px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+  top:82px!important;
+  transform:translateY(-50%) rotate(45deg)!important;
+}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+   top:-5px!important;
+   right:calc(50% + 68px)!important;
+ }
+}
+</style>
