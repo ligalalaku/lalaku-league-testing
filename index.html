@@ -7002,16 +7002,14 @@ document.addEventListener('focusin',e=>{
 (function(){
  function init(){
   const g=document.getElementById('llBangYarAssistant');
-  if(!g||g.dataset.groupDragReady==='v4')return;
-  g.dataset.groupDragReady='v4';
-  document.body.appendChild(g);
+  if(!g||g.dataset.groupDragReady==='v5')return;
+  g.dataset.groupDragReady='v5';
+  if(g.parentElement!==document.body)document.body.appendChild(g);
   g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
-  /* Prevent Android Chrome's native long-press context menu on this widget. */
   ['contextmenu','selectstart','dragstart'].forEach(type=>{
    g.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();return false;});
   });
-
-  const key='lalakuAssistantViewportPositionV4';
+  const key='lalakuAssistantViewportPositionV5';
   let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   function setPos(l,t,save){
@@ -7032,6 +7030,7 @@ document.addEventListener('focusin',e=>{
   g.addEventListener('pointerdown',e=>{
    if(e.button!==undefined&&e.button!==0)return;
    if(!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
+   if(pid!==null)return;
    pid=e.pointerId;x0=e.clientX;y0=e.clientY;
    const r=g.getBoundingClientRect();l0=r.left;t0=r.top;drag=false;moved=false;
    try{g.setPointerCapture(pid)}catch(err){}
@@ -7234,5 +7233,66 @@ document.addEventListener('focusin',e=>{
 #llBangYarAssistant.ll-home-assistant .ll-home-assistant-score,
 #llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{
   color:#d5e9dc!important;
+}
+</style>
+
+<style id="ll-home-assistant-layout-canonical-v1">
+#llBangYarAssistant.ll-home-assistant{
+ position:fixed!important;left:50%!important;top:50%!important;
+ right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+ width:320px!important;max-width:calc(100vw - 24px)!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;gap:8px!important;margin:0!important;padding:0!important;
+ z-index:2147483647!important;pointer-events:auto!important;touch-action:none!important;
+ overflow:visible!important;-webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;user-select:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ position:relative!important;z-index:2!important;align-self:center!important;
+ width:138px!important;height:152px!important;flex:0 0 152px!important;margin:0!important;
+ pointer-events:auto!important;touch-action:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ position:absolute!important;z-index:3!important;top:-9px!important;
+ left:auto!important;right:calc(50% + 75px)!important;
+ width:min(255px,calc(100vw - 120px))!important;max-width:none!important;
+ min-height:145px!important;height:auto!important;max-height:none!important;
+ box-sizing:border-box!important;padding:12px 13px!important;border-radius:15px!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ text-align:left!important;overflow:visible!important;white-space:normal!important;
+ pointer-events:auto!important;touch-action:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{
+ display:block!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+ content:""!important;position:absolute!important;left:auto!important;right:-8px!important;
+ top:82px!important;bottom:auto!important;width:15px!important;height:15px!important;
+ transform:translateY(-50%) rotate(45deg)!important;
+ background:rgba(12,31,52,.94)!important;
+ border-right:1px solid rgba(190,220,247,.78)!important;
+ border-top:1px solid rgba(190,220,247,.78)!important;
+ border-bottom:0!important;border-left:0!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble *,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{color:#d5e9dc!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag{font-size:10px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{font-size:12px!important;line-height:1.5!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{font-size:9px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+ width:100%!important;height:100%!important;pointer-events:none!important;
+ -webkit-user-drag:none!important;-webkit-user-select:none!important;user-select:none!important;
+}
+#llBangYarAssistant.ll-home-assistant *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important;filter:drop-shadow(0 0 10px rgba(236,194,93,.6))}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  top:-5px!important;right:calc(50% + 68px)!important;
+  width:min(230px,calc(100vw - 108px))!important;
+ }
 }
 </style>
