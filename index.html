@@ -7006,7 +7006,7 @@ document.addEventListener('focusin',e=>{
   group.dataset.groupDragReady='1';
   group.setAttribute('aria-label','ASISTEN LIGA · Update skor pertandingan');
   group.setAttribute('title','ASISTEN LIGA — tahan lalu geser untuk memindahkan');
-  const storageKey='lalakuAssistantGroupPosition';
+  const storageKey='lalakuAssistantGroupPositionV2';
   let holdTimer=null,pointerId=null,startX=0,startY=0,startLeft=0,startTop=0,dragging=false;
   function homeRect(){return home.getBoundingClientRect();}
   function place(left,top,save){
@@ -7019,10 +7019,18 @@ document.addEventListener('focusin',e=>{
     group.style.right='auto';group.style.bottom='auto';
     if(save){try{localStorage.setItem(storageKey,JSON.stringify({left,top}));}catch(_){}}
   }
+  let hasSavedPosition=false;
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
-    if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top))place(saved.left,saved.top,false);
+    if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){
+      place(saved.left,saved.top,false);hasSavedPosition=true;
+    }
   }catch(_){}
+  if(!hasSavedPosition){
+    const parent=homeRect(),w=group.offsetWidth,h=group.offsetHeight;
+    const visibleHeight=Math.max(0,Math.min(home.clientHeight,window.innerHeight-parent.top));
+    place(Math.max(0,home.clientWidth-w-10),Math.max(0,(visibleHeight-h)/2),false);
+  }
   group.addEventListener('pointerdown',function(event){
     if(event.button!==undefined&&event.button!==0)return;
     if(!event.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
