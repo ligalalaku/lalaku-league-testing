@@ -293,6 +293,50 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 .s3-public-bye b{color:#ffe18a;font-size:.88rem}
 @media(max-width:680px){.s3-public-table-head{grid-template-columns:34px minmax(0,1fr) 94px;gap:6px;padding:10px 7px;font-size:.59rem}.s3-public-fixture{grid-template-columns:34px minmax(0,1fr) 94px;gap:6px;padding:11px 7px;min-height:68px}.s3-public-match-no{width:31px;height:30px;font-size:.65rem}.s3-public-teams{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:3px}.s3-public-team{font-size:.72rem}.s3-public-vs{font-size:.73rem}.s3-public-match-meta{font-size:.56rem}.s3-public-status{min-width:0;width:100%;padding:6px 3px;font-size:.53rem;white-space:normal;line-height:1.2}.s3-public-bye{margin-top:10px;padding:11px;font-size:.72rem}}
 @media(max-width:370px){.s3-public-table-head{grid-template-columns:30px minmax(0,1fr) 82px}.s3-public-fixture{grid-template-columns:30px minmax(0,1fr) 82px}.s3-public-team{font-size:.67rem}.s3-public-status{font-size:.49rem}}
+
+/* BangYAR.ai refinement v5 — centered glass speech tail, transparent CTA, reliable typewriter */
+.ll-info-assistant-bubble{
+  border:1px solid rgba(190,220,247,.66)!important;
+  background:linear-gradient(145deg,rgba(35,66,96,.58),rgba(8,25,45,.68))!important;
+  -webkit-backdrop-filter:blur(13px) saturate(135%)!important;
+  backdrop-filter:blur(13px) saturate(135%)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18),0 0 12px rgba(125,190,235,.12)!important;
+  border-radius:21px!important;
+}
+.ll-info-assistant-bubble:after{
+  left:50%!important;right:auto!important;
+  bottom:-9px!important;width:16px!important;height:16px!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  background:rgba(12,31,52,.82)!important;
+  border-right:1px solid rgba(190,220,247,.66)!important;
+  border-bottom:1px solid rgba(190,220,247,.66)!important;
+  box-shadow:3px 3px 5px rgba(0,0,0,.08)!important;
+}
+.ll-info-assistant-bubble .ll-assistant-tag{color:#d9eaff!important}
+.ll-info-assistant-bubble .ll-assistant-message-one,
+.ll-info-assistant-bubble .ll-assistant-message-two,
+.ll-info-assistant-bubble .ll-assistant-message-three{animation:none!important}
+.ll-info-assistant-cta{
+  border:0!important;background:transparent!important;
+  box-shadow:none!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;
+  padding:5px 8px!important;margin:4px auto 2px!important;
+}
+.ll-info-assistant-cta:before,.ll-info-assistant-cta:after{content:none!important;display:none!important}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  transform:translateX(-50%)!important;
+}
+.ll-info-chat-icon{
+  background:rgba(174,211,245,.08)!important;
+  border:1px solid rgba(213,235,255,.72)!important;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.14),0 0 8px rgba(92,177,237,.12)!important;
+}
+@media(max-width:430px){
+ .ll-info-assistant-bubble{border-radius:17px!important}
+ .ll-info-assistant-bubble:after{left:50%!important}
+ .ll-info-assistant-cta{background:transparent!important;padding:4px 5px!important}
+}
+
 </style>
 <style id="ll-reference-redesign">
 /* Exact composition pass based on the approved Lalaku League reference image */
@@ -6568,4 +6612,41 @@ document.addEventListener('focusin',e=>{
  else initBangYarTypewriter();
 })();
 </script>
+
+<script id="ll-bangyar-typewriter-v2">
+(function(){
+ if(window.__llBangYarTypewriterV2)return;
+ window.__llBangYarTypewriterV2=true;
+ const selectors=['.ll-info-assistant-bubble'];
+ function setup(){
+  const bubble=document.querySelector(selectors[0]);
+  if(!bubble||bubble.dataset.typewriterV2==='1')return;
+  const messages=[...bubble.querySelectorAll('.ll-assistant-message')];
+  if(!messages.length)return;
+  bubble.dataset.typewriterV2='1';
+  const full=messages.map(el=>el.textContent.trim());
+  let index=0, timer=null, cycleTimer=null;
+  function typeMessage(){
+   if(timer)clearInterval(timer);
+   messages.forEach((el,i)=>{el.style.display=i===index?'block':'none';el.style.opacity='1';el.textContent='';});
+   const target=messages[index], value=full[index];
+   let pos=0;
+   timer=setInterval(()=>{
+    if(!target.isConnected){clearInterval(timer);return;}
+    target.textContent=value.slice(0,++pos);
+    if(pos>=value.length){
+     clearInterval(timer);
+     cycleTimer=setTimeout(()=>{index=(index+1)%messages.length;typeMessage();},3600);
+    }
+   },34);
+  }
+  typeMessage();
+ }
+ function scan(){setup();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
+ const observer=new MutationObserver(scan);
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body></html>
