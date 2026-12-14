@@ -6947,3 +6947,119 @@ document.addEventListener('focusin',e=>{
 </script>
 
 </body></html>
+
+<style id="ll-home-assistant-group-drag-v1">
+/* ASISTEN LIGA: robot + balon skor adalah satu overlay, tidak mengambil ruang layout. */
+#home>#llBangYarAssistant.ll-home-assistant{
+  position:absolute!important;top:8px!important;right:10px!important;left:auto!important;bottom:auto!important;
+  width:min(210px,46vw)!important;max-width:210px!important;margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:2px!important;
+  pointer-events:none!important;overflow:visible!important;touch-action:none!important;
+  cursor:grab!important;user-select:none!important;-webkit-user-select:none!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-drag-ready{cursor:grab!important}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important;z-index:1400!important}
+#home>#llBangYarAssistant .ll-home-assistant-bubble,
+#home>#llBangYarAssistant .ll-home-assistant-mascot{pointer-events:auto!important;touch-action:none!important;cursor:grab!important}
+#home>#llBangYarAssistant .ll-home-assistant-bubble{
+  width:100%!important;box-sizing:border-box!important;padding:9px 10px!important;
+  border-radius:15px!important;cursor:grab!important;pointer-events:auto!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-bubble:after{
+  left:66%!important;right:auto!important;bottom:-7px!important;
+  width:12px!important;height:12px!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  border-right:1px solid rgba(190,220,247,.72)!important;
+  border-bottom:1px solid rgba(190,220,247,.72)!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-mascot{
+  display:grid!important;place-items:center!important;align-self:flex-end!important;
+  width:84px!important;height:94px!important;flex:0 0 94px!important;
+  margin:0 8px 0 0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;pointer-events:auto!important;cursor:grab!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-mascot img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:center bottom!important;pointer-events:none!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-tag{letter-spacing:.1em!important}
+#home>#llBangYarAssistant.ll-assistant-dragging .ll-home-assistant-bubble{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 9px 24px rgba(0,0,0,.38),0 0 16px rgba(125,190,235,.2)!important;
+}
+@media(max-width:560px){
+  #home>#llBangYarAssistant.ll-home-assistant{width:min(190px,49vw)!important;max-width:190px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-bubble{padding:8px 9px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-score{font-size:8.5px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-mascot{
+    width:76px!important;height:84px!important;flex-basis:84px!important;margin-right:6px!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #home>#llBangYarAssistant .ll-home-assistant-mascot img{animation:none!important}
+}
+</style>
+<script id="ll-home-assistant-group-drag-v1-script">
+(function(){
+  const group=document.getElementById('llBangYarAssistant');
+  const home=document.getElementById('home');
+  if(!group||!home||group.dataset.groupDragReady==='1')return;
+  group.dataset.groupDragReady='1';
+  group.setAttribute('aria-label','ASISTEN LIGA · Update skor pertandingan');
+  group.setAttribute('title','ASISTEN LIGA — tahan lalu geser untuk memindahkan');
+  const storageKey='lalakuAssistantGroupPosition';
+  let holdTimer=null,pointerId=null,startX=0,startY=0,startLeft=0,startTop=0,dragging=false;
+  function homeRect(){return home.getBoundingClientRect();}
+  function place(left,top,save){
+    const parent=homeRect(),w=group.offsetWidth,h=group.offsetHeight;
+    const maxLeft=Math.max(0,home.clientWidth-w);
+    const maxTop=Math.max(0,Math.min(home.scrollHeight-h,window.innerHeight-parent.top-h));
+    left=Math.max(0,Math.min(maxLeft,left));
+    top=Math.max(0,Math.min(maxTop,top));
+    group.style.left=left+'px';group.style.top=top+'px';
+    group.style.right='auto';group.style.bottom='auto';
+    if(save){try{localStorage.setItem(storageKey,JSON.stringify({left,top}));}catch(_){}}
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+    if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top))place(saved.left,saved.top,false);
+  }catch(_){}
+  group.addEventListener('pointerdown',function(event){
+    if(event.button!==undefined&&event.button!==0)return;
+    if(!event.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
+    pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;
+    const rect=group.getBoundingClientRect(),parent=homeRect();
+    startLeft=rect.left-parent.left;startTop=rect.top-parent.top;dragging=false;
+    group.classList.add('ll-assistant-drag-ready');
+    try{group.setPointerCapture(pointerId);}catch(_){}
+    holdTimer=setTimeout(function(){
+      if(pointerId===event.pointerId){dragging=true;group.classList.add('ll-assistant-dragging');}
+    },430);
+    event.preventDefault();
+  });
+  group.addEventListener('pointermove',function(event){
+    if(pointerId!==event.pointerId)return;
+    const dx=event.clientX-startX,dy=event.clientY-startY;
+    if(!dragging&&Math.hypot(dx,dy)>12){
+      clearTimeout(holdTimer);group.classList.remove('ll-assistant-drag-ready');
+      return;
+    }
+    if(dragging){event.preventDefault();place(startLeft+dx,startTop+dy,false);}
+  });
+  function finish(event){
+    if(pointerId!==event.pointerId)return;
+    clearTimeout(holdTimer);
+    if(dragging){
+      const rect=group.getBoundingClientRect(),parent=homeRect();
+      place(rect.left-parent.left,rect.top-parent.top,true);
+    }
+    pointerId=null;dragging=false;
+    group.classList.remove('ll-assistant-drag-ready','ll-assistant-dragging');
+  }
+  group.addEventListener('pointerup',finish);
+  group.addEventListener('pointercancel',finish);
+  window.addEventListener('resize',function(){
+    const rect=group.getBoundingClientRect(),parent=homeRect();
+    if(group.style.left)place(rect.left-parent.left,rect.top-parent.top,true);
+  });
+})();
+</script>
