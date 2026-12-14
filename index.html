@@ -2639,6 +2639,8 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
         </div>
         <div class="ll-home-assistant-mascot" aria-hidden="true">
           <img src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/assets/bangyar-ai-mascot.webp" alt="" loading="lazy">
+          <span class="ll-bangyar-eye-blink ll-bangyar-eye-left"></span>
+          <span class="ll-bangyar-eye-blink ll-bangyar-eye-right"></span>
         </div>
       </aside>
 
@@ -7260,4 +7262,15 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
  color:#d5e9dc!important;
  -webkit-text-fill-color:#d5e9dc!important;
 }
+</style>
+
+
+<style id="ll-bangyar-eye-blink-v1">
+/* BangYAR.ai: subtle eyelids layered over the existing mascot image. */
+#llBangYarAssistant .ll-home-assistant-mascot{position:relative!important;isolation:isolate!important}
+#llBangYarAssistant .ll-home-assistant-mascot .ll-bangyar-eye-blink{position:absolute;z-index:5;top:24.5%;width:13.2%;height:14.2%;border-radius:50%;pointer-events:none;opacity:0;background:linear-gradient(180deg,#f8fbff 0%,#dce7ef 68%,#a9c1d2 100%);border:1px solid rgba(26,73,105,.72);box-shadow:inset 0 -2px 3px rgba(20,63,91,.28),0 0 4px rgba(70,191,255,.35);transform:scaleY(.04);transform-origin:center;animation:llBangYarBlink 5.2s infinite ease-in-out}
+#llBangYarAssistant .ll-home-assistant-mascot .ll-bangyar-eye-left{left:35.2%;animation-delay:1.1s}
+#llBangYarAssistant .ll-home-assistant-mascot .ll-bangyar-eye-right{left:56.4%;animation-delay:1.1s}
+@keyframes llBangYarBlink{0%,93%,100%{opacity:0;transform:scaleY(.04)}94%,96%{opacity:1;transform:scaleY(1)}97%{opacity:0;transform:scaleY(.04)}}
+@media(prefers-reduced-motion:reduce){#llBangYarAssistant .ll-home-assistant-mascot .ll-bangyar-eye-blink{animation:none!important;display:none!important}}
 </style>
