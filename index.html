@@ -6292,6 +6292,47 @@ document.addEventListener('focusin',e=>{
  .ll-info-mascot{animation:none!important}
 }
 
+
+/* BangYAR.ai fixed mascot layout — message bubble adapts independently */
+.ll-info-feature-layout{align-items:stretch!important}
+.ll-info-assistant{
+ position:relative!important;display:block!important;align-self:stretch!important;
+ height:100%!important;min-height:100%!important;box-sizing:border-box!important;
+ padding:0 3px!important;overflow:visible!important;
+}
+.ll-info-assistant-bubble{
+ position:absolute!important;top:8px!important;left:3px!important;right:3px!important;
+ width:auto!important;max-height:40%!important;overflow-y:auto!important;
+ box-sizing:border-box!important;z-index:4!important;margin:0!important;
+}
+.ll-info-assistant-bubble:after{z-index:-1!important}
+.ll-info-mascot-wrap{
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:54px!important;height:clamp(165px,23vw,220px)!important;
+ min-height:0!important;width:100%!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+}
+.ll-info-mascot{
+ width:min(100%,220px)!important;height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+}
+.ll-info-assistant-cta{
+ position:absolute!important;left:50%!important;bottom:2px!important;
+ transform:translateX(-50%)!important;margin:0!important;white-space:nowrap!important;
+ z-index:5!important;
+}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{transform:translateX(-50%)!important}
+@media(max-width:760px){
+ .ll-info-assistant{padding:0 1px!important}
+ .ll-info-assistant-bubble{top:5px!important;left:1px!important;right:1px!important;max-height:39%!important}
+ .ll-info-mascot-wrap{bottom:46px!important;height:clamp(145px,42vw,180px)!important}
+ .ll-info-mascot{width:100%!important}
+ .ll-info-assistant-cta{bottom:1px!important;max-width:100%!important;padding:4px 7px!important}
+}
+@media(max-width:390px){
+ .ll-info-mascot-wrap{bottom:44px!important;height:150px!important}
+ .ll-info-assistant-cta{font-size:.62rem!important}
+}
 </style>
 <script id="ll-bangyar-chat-runtime">
 (function(){
