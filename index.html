@@ -388,6 +388,39 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
  .ll-info-assistant-cta{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 5px!important}
 }
 
+
+
+/* BangYAR.ai glass bubble correction — final override after all legacy assistant CSS */
+.ll-info-assistant .ll-info-assistant-bubble{
+  border:1px solid rgba(177,220,255,.78)!important;
+  background:linear-gradient(145deg,rgba(30,67,101,.70),rgba(7,24,44,.78))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(155%)!important;
+  backdrop-filter:blur(16px) saturate(155%)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 0 18px rgba(117,190,255,.09),
+    0 7px 20px rgba(0,0,0,.28),
+    0 0 0 1px rgba(116,194,255,.12),
+    0 0 16px rgba(91,183,255,.18)!important;
+}
+.ll-info-assistant .ll-info-assistant-bubble:after{
+  left:50%!important;
+  right:auto!important;
+  bottom:-8px!important;
+  width:15px!important;
+  height:15px!important;
+  background:rgba(12,34,56,.96)!important;
+  border-right:1px solid rgba(177,220,255,.78)!important;
+  border-bottom:1px solid rgba(177,220,255,.78)!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  box-shadow:2px 2px 7px rgba(91,183,255,.10)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ll-info-assistant .ll-info-assistant-bubble{
+    background:rgba(13,34,57,.96)!important;
+  }
+}
+
 </style>
 <style id="ll-reference-redesign">
 /* Exact composition pass based on the approved Lalaku League reference image */
