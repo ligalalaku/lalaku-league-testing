@@ -7296,3 +7296,24 @@ document.addEventListener('focusin',e=>{
  }
 }
 </style>
+
+<style id="ll-home-assistant-restore-v11-anchor">
+/* Restore the previously approved V11 composition: same mascot scale,
+   bubble 5px above its earlier anchor, and the whole pair shifted left. */
+#llBangYarAssistant.ll-home-assistant{
+ left:calc(50% - 60px)!important;
+ top:50%!important;
+ transform:translate(-50%,-50%)!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ top:-9px!important;
+ right:calc(50% + 75px)!important;
+ left:auto!important;
+}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  top:-5px!important;
+  right:calc(50% + 68px)!important;
+ }
+}
+</style>
