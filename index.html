@@ -7006,6 +7006,11 @@ document.addEventListener('focusin',e=>{
   g.dataset.groupDragReady='v4';
   document.body.appendChild(g);
   g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
+  /* Prevent Android Chrome's native long-press context menu on this widget. */
+  ['contextmenu','selectstart','dragstart'].forEach(type=>{
+   g.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();return false;});
+  });
+
   const key='lalakuAssistantViewportPositionV4';
   let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -7103,7 +7108,7 @@ document.addEventListener('focusin',e=>{
 
 <style id="ll-home-assistant-viewport-drag-v4">
 #llBangYarAssistant.ll-home-assistant{
- position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ -webkit-touch-callout:none!important;\n position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
  transform:translate(-50%,-50%)!important;
  width:min(320px,82vw)!important;max-width:320px!important;
  z-index:2147483647!important;display:flex!important;flex-direction:column!important;
@@ -7128,4 +7133,10 @@ document.addEventListener('focusin',e=>{
  width:100%!important;height:100%!important;pointer-events:none!important;
  -webkit-user-drag:none!important;user-select:none!important;
 }
-</style>
+
+#llBangYarAssistant.ll-home-assistant,
+#llBangYarAssistant.ll-home-assistant *{
+ -webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;
+ user-select:none!important;
+}</style>
