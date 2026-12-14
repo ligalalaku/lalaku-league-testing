@@ -6674,24 +6674,59 @@ document.addEventListener('focusin',e=>{
 </style>
 <script id="ll-bangyar-chat-runtime">
 (function(){
- if(window.__llBangYarAssistantBound)return;window.__llBangYarAssistantBound=true;
+ if(window.__llBangYarAssistantBoundV2)return;window.__llBangYarAssistantBoundV2=true;
  document.addEventListener('click',function(e){
   const open=e.target.closest('#llAssistantOpen,#llAssistantGreeting');
   if(open){const panel=document.getElementById('llAssistantChat');if(panel){panel.hidden=false;const input=document.getElementById('llAssistantChatInput');if(input)setTimeout(()=>input.focus(),80)}}
   if(e.target.closest('#llAssistantClose')){const panel=document.getElementById('llAssistantChat');if(panel)panel.hidden=true}
  });
+ const norm=s=>String(s||'').toLocaleLowerCase('id-ID').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const dateText=v=>v?new Date(v).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'waktu tidak tercatat';
+ function leagueContext(){
+  const fixtures=allFixtures();
+  const played=playedRecords().sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0));
+  const standings=computeStandings();
+  return {fixtures,played,standings,total:fixtures.length,season:activeSeason};
+ }
+ function answerLeagueQuestion(message){
+  const q=norm(message),ctx=leagueContext(),playedCount=ctx.played.length;
+  const recent=ctx.played.slice(0,5);
+  if(/(berapa|jumlah|total).*(pertandingan|laga).*(selesai|dimainkan|tercatat)|(pertandingan|laga).*(selesai|sudah dimainkan|sudah selesai)/.test(q)){
+   return 'Season '+ctx.season+' sudah menyelesaikan '+playedCount+' dari '+ctx.total+' pertandingan ('+(ctx.total?((playedCount/ctx.total)*100).toFixed(1).replace('.',','):'0')+'%). Data dihitung dari skor resmi yang tersimpan di database.';
+  }
+  if(/(hasil|skor|pertandingan).*(terbaru|terakhir)|(terbaru|terakhir).*(hasil|skor|pertandingan)|siapa saja.*(menyelesaikan|selesai)/.test(q)){
+   if(!recent.length)return 'Belum ada hasil pertandingan yang tercatat untuk Season '+ctx.season+'.';
+   return 'Berikut hasil pertandingan terbaru Season '+ctx.season+':\n'+recent.map((s,i)=>(i+1)+'. '+s.home+' '+s.homeScore+'–'+s.awayScore+' '+s.away+' · '+(s.round===1?'Putaran 1':'Putaran 2')+' Match '+s.matchday+' · '+dateText(s.updatedAt)).join('\n');
+  }
+  if(/(klasemen|peringkat|posisi|siapa.*(memimpin|memimpin|teratas|juara sementara)|pemimpin liga)/.test(q)){
+   return 'Klasemen sementara Season '+ctx.season+':\n'+ctx.standings.slice(0,5).map((r,i)=>(i+1)+'. '+r.p+' — '+r.pts+' poin, '+r.main+' main, SG '+(r.gm-r.gk>0?'+':'')+(r.gm-r.gk)).join('\n')+'\nUntuk tabel lengkap, buka menu KLASEMEN.';
+  }
+  if(/(jadwal|laga berikut|pertandingan berikut|belum dimainkan|belum bertanding)/.test(q)){
+   const done=new Set(ctx.played.map(s=>s.id));
+   const upcoming=ctx.fixtures.filter(f=>!done.has(f.id)).slice(0,5);
+   if(!upcoming.length)return 'Semua pertandingan pada jadwal Season '+ctx.season+' sudah memiliki hasil tersimpan.';
+   return 'Beberapa pertandingan yang belum memiliki hasil tersimpan:\n'+upcoming.map((f,i)=>(i+1)+'. '+f.home+' vs '+f.away+' · '+(f.round===1?'Putaran 1':'Putaran 2')+' Match '+f.matchday).join('\n')+'\nJadwal lengkap tersedia di menu PERTANDINGAN.';
+  }
+  const player=players.find(p=>q.includes(norm(p))||norm(p).includes(q));
+  if(player){
+   const row=ctx.standings.find(r=>r.p===player);
+   const matches=ctx.played.filter(s=>s.home===player||s.away===player).slice(0,5);
+   if(!row)return 'Data statistik '+player+' belum tersedia.';
+   let out='Statistik '+player+' di Season '+ctx.season+': '+row.main+' dimainkan, '+row.w+' menang, '+row.d+' seri, '+row.l+' kalah, '+row.gm+' gol memasukkan, '+row.gk+' gol kemasukan, dan '+row.pts+' poin.';
+   if(matches.length)out+='\nLima hasil terbarunya:\n'+matches.map(s=>s.home+' '+s.homeScore+'–'+s.awayScore+' '+s.away).join('\n');
+   return out;
+  }
+  if(/(aturan|peraturan|walkover|wo|ketentuan)/.test(q))return 'Peraturan resmi kompetisi Season '+ctx.season+' tersedia di menu INFORMASI. Silakan buka bagian PERATURAN PERTANDINGAN untuk membaca ketentuan lengkap.';
+  if(/(halo|hai|assalamualaikum|selamat pagi|selamat siang|selamat malam)/.test(q))return 'Halo, Sobat Lalaku! Saya BangYAR.ai. Saya bisa membantu mencari hasil terbaru, skor, progres pertandingan, klasemen, jadwal, dan statistik pemain Season '+ctx.season+'.';
+  return 'Saya bisa membantu informasi resmi Lalaku League. Coba tanyakan, misalnya: “Berapa pertandingan yang sudah selesai?”, “Apa hasil pertandingan terbaru?”, “Siapa pemimpin klasemen?”, atau “Bagaimana statistik BangYAR?”. Untuk pertanyaan di luar data liga, kemampuan AI percakapan lanjutan akan kita hubungkan melalui backend aman pada tahap berikutnya.';
+ }
  document.addEventListener('submit',function(e){
   if(e.target.id!=='llAssistantChatForm')return;e.preventDefault();
   const input=document.getElementById('llAssistantChatInput'),body=document.getElementById('llAssistantChatBody');if(!input||!body)return;
   const message=input.value.trim();if(!message)return;
   const user=document.createElement('div');user.className='ll-chat-line user';user.textContent=message;body.appendChild(user);input.value='';
-  const reply=document.createElement('div');reply.className='ll-chat-line bot';
-  const q=message.toLowerCase();
-  if(/jadwal|pertandingan/.test(q))reply.textContent='Untuk jadwal pertandingan, buka menu PERTANDINGAN. Di sana kamu bisa melihat daftar laga Lalaku League.';
-  else if(/klasemen|peringkat|poin/.test(q))reply.textContent='Kamu bisa melihat posisi, poin, dan statistik pemain melalui menu KLASEMEN.';
-  else if(/aturan|peraturan|wo|walkover/.test(q))reply.textContent='Peraturan resmi Season 3 tersedia di menu INFORMASI. Pastikan membaca seluruh ketentuannya sebelum bertanding.';
-  else if(/hasil|skor|lapor/.test(q))reply.textContent='Setelah pertandingan selesai, kirimkan hasilnya ke WAG sesuai ketentuan liga.';
-  else reply.textContent='Terima kasih sudah bertanya! Saya masih dalam tahap awal. Untuk informasi resmi, silakan cek menu PERTANDINGAN, KLASEMEN, dan INFORMASI.';
+  const reply=document.createElement('div');reply.className='ll-chat-line bot';reply.setAttribute('aria-live','polite');
+  try{reply.textContent=answerLeagueQuestion(message);}catch(err){console.error('BangYAR.ai gagal membaca data liga:',err);reply.textContent='Maaf, data liga belum dapat dibaca saat ini. Silakan coba kembali beberapa saat lagi.';}
   body.appendChild(reply);body.scrollTop=body.scrollHeight;
  });
 })();
