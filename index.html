@@ -7063,3 +7063,33 @@ document.addEventListener('focusin',e=>{
   });
 })();
 </script>
+
+
+<style id="ll-home-assistant-touch-fix-v2">
+/* Fix touch handling: overlay remains out of document flow, but accepts pointer input.
+   Tapping does nothing; long-press + drag only repositions the score-update widget. */
+#home{position:relative!important}
+#home>#llBangYarAssistant.ll-home-assistant{
+  pointer-events:auto!important;
+  touch-action:none!important;
+  cursor:grab!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#home>#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+  pointer-events:auto!important;
+  touch-action:none!important;
+  cursor:grab!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-drag-ready{
+  cursor:grabbing!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{
+  cursor:grabbing!important;
+  z-index:60!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+  pointer-events:none!important;
+  -webkit-user-drag:none!important;
+  user-select:none!important;
+}
+</style>
