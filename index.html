@@ -6410,6 +6410,108 @@ document.addEventListener('focusin',e=>{
  .ll-info-assistant-cta{font-size:.64rem!important;padding:5px 5px!important;gap:5px!important}
  .ll-info-chat-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
 }
+
+/* BangYAR.ai layout v4 — larger fixed mascot, natural speech balloon and typewriter text */
+.ll-info-feature-layout{
+ grid-template-columns:minmax(0,1.5fr) minmax(205px,.9fr)!important;
+ align-items:stretch!important;
+}
+.ll-info-assistant{
+ --ll-mascot-height:clamp(285px,34vw,335px);
+ --ll-mascot-bottom:58px;
+ position:relative!important;display:block!important;align-self:stretch!important;
+ height:100%!important;min-height:0!important;box-sizing:border-box!important;
+ padding:0 3px!important;overflow:visible!important;
+}
+.ll-info-assistant-bubble{
+ position:absolute!important;top:auto!important;
+ bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 8px)!important;
+ left:2px!important;right:2px!important;width:auto!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:44%!important;
+ margin:0!important;padding:12px 13px 11px!important;
+ border:1.5px solid #f5c34e!important;
+ border-radius:21px 21px 21px 8px!important;
+ background:linear-gradient(145deg,rgba(19,42,70,.97),rgba(5,18,36,.97))!important;
+ box-shadow:0 5px 18px #0008,0 0 10px #f5c34e44,inset 0 1px #ffffff18!important;
+ color:#f7faff!important;font-size:clamp(.76rem,1.45vw,.9rem)!important;
+ line-height:1.4!important;overflow:visible!important;box-sizing:border-box!important;
+ z-index:4!important;isolation:isolate!important;
+}
+.ll-info-assistant-bubble:after{
+ content:""!important;position:absolute!important;left:27px!important;bottom:-9px!important;
+ width:16px!important;height:16px!important;
+ background:#091a31!important;border-right:1.5px solid #f5c34e!important;
+ border-bottom:1.5px solid #f5c34e!important;transform:rotate(45deg)!important;
+ z-index:-1!important;
+}
+.ll-info-assistant-bubble .ll-assistant-tag{
+ font-size:.62rem!important;letter-spacing:.13em!important;color:#ffdc75!important;
+ margin-bottom:6px!important;
+}
+.ll-info-assistant-bubble .ll-assistant-message{font-size:inherit!important;line-height:1.4!important}
+.ll-info-mascot-wrap{
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:var(--ll-mascot-bottom)!important;height:var(--ll-mascot-height)!important;
+ min-height:0!important;width:100%!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ overflow:visible!important;background:none!important;
+}
+.ll-info-mascot{
+ position:relative!important;z-index:1!important;display:block!important;
+ width:132%!important;max-width:285px!important;height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ animation:none!important;transform:none!important;
+ filter:drop-shadow(0 7px 12px #0009) drop-shadow(0 0 9px #19aaff44)!important;
+}
+.ll-info-assistant-cta{
+ position:absolute!important;left:50%!important;bottom:2px!important;
+ transform:translateX(-50%)!important;margin:0!important;
+ width:min(96%,255px)!important;max-width:100%!important;white-space:nowrap!important;z-index:5!important;
+}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{transform:translateX(-50%)!important}
+@media(max-width:760px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.48fr) minmax(190px,.9fr)!important;
+  gap:9px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(270px,42vw,305px);
+  --ll-mascot-bottom:54px;padding:0 1px!important;
+ }
+ .ll-info-assistant-bubble{
+  left:1px!important;right:1px!important;max-height:44%!important;
+  bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 8px)!important;
+  padding:10px 11px!important;font-size:clamp(.7rem,1.65vw,.82rem)!important;
+ }
+ .ll-info-mascot{width:138%!important;max-width:265px!important}
+ .ll-info-assistant-cta{bottom:1px!important;width:96%!important;padding:7px 8px!important}
+}
+@media(max-width:430px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.38fr) minmax(165px,.88fr)!important;gap:7px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(245px,67vw,275px);--ll-mascot-bottom:49px;
+ }
+ .ll-info-assistant-bubble{
+  max-height:43%!important;bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 7px)!important;
+  padding:9px 9px!important;font-size:.68rem!important;line-height:1.36!important;
+ }
+ .ll-info-mascot{width:145%!important;max-width:235px!important}
+ .ll-info-assistant-cta{font-size:.65rem!important;padding:5px 5px!important;gap:5px!important}
+ .ll-info-chat-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+}
+@media(max-width:365px){
+ .ll-info-feature-layout{grid-template-columns:minmax(0,1.28fr) minmax(150px,.85fr)!important}
+ .ll-info-assistant{--ll-mascot-height:235px}
+ .ll-info-mascot{width:150%!important;max-width:220px!important}
+ .ll-info-assistant-bubble{font-size:.63rem!important;padding:8px!important}
+}
+/* Typewriter: JavaScript progressively reveals the currently active greeting. */
+.ll-info-assistant-bubble .ll-assistant-message{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){
+ .ll-info-assistant-bubble .ll-assistant-message{animation:none!important}
+}
 </style>
 <script id="ll-bangyar-chat-runtime">
 (function(){
@@ -6434,4 +6536,36 @@ document.addEventListener('focusin',e=>{
   body.appendChild(reply);body.scrollTop=body.scrollHeight;
  });
 })();
-</script></body></html>
+</script>
+<script id="ll-bangyar-typewriter-v1">
+(function(){
+ function initBangYarTypewriter(){
+  const bubble=document.querySelector('.ll-info-assistant-bubble');
+  if(!bubble||bubble.dataset.typewriterReady==='1')return;
+  bubble.dataset.typewriterReady='1';
+  const messages=[...bubble.querySelectorAll('.ll-assistant-message')];
+  if(!messages.length)return;
+  let active=null,position=0,lastText='';
+  messages.forEach(el=>{el.dataset.fullText=el.textContent.trim();});
+  function tick(){
+   let visible=messages.find(el=>{
+    const cs=getComputedStyle(el);
+    return cs.display!=='none'&&Number(cs.opacity)>.35;
+   });
+   if(!visible){active=null;return;}
+   if(visible!==active){
+    active=visible;position=0;lastText=active.dataset.fullText||'';
+    active.textContent='';
+   }
+   if(position<lastText.length){
+    const ch=lastText.charAt(position++);
+    active.textContent+=ch;
+   }
+  }
+  window.setInterval(tick,38);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBangYarTypewriter,{once:true});
+ else initBangYarTypewriter();
+})();
+</script>
+</body></html>
