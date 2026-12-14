@@ -2745,7 +2745,7 @@ function renderInfoPage(){
  const developmentMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-development" aria-label="Informasi Season 3 Perkembangan Kompetisi"><div class="ll-info-development-head"><div><span class="ll-eyebrow">INFORMASI SEASON 3</span><h3>Perkembangan Kompetisi</h3></div><span class="ll-info-season-chip">SEASON 3</span></div><ul class="ll-info-checks"><li><i>✓</i> 15 pemain resmi terdaftar dalam kompetisi</li><li><i>✓</i> Format dua putaran · 210 pertandingan</li><li><i>✓</i> 15 pekan per putaran · 7 laga setiap pekan · 1 pemain istirahat</li><li><i>✓</i> Skor dan status pertandingan diperbarui dari Database Testing</li></ul><div class="ll-info-progress"><span>PROGRES PERTANDINGAN</span><strong>'+done+' / '+total+' · '+pct+'%</strong><div><i style="width:'+pct+'%"></i></div></div></section>':'';
  const announcementMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-announcement ll-info-penalty-alert" aria-label="Peringatan penting peraturan Season 3"><div class="ll-info-alert-mark" aria-hidden="true">!</div><div class="ll-info-alert-copy"><span class="ll-eyebrow">PERINGATAN PENTING · SEASON 3</span><p>Seluruh peserta dianggap telah menyetujui semua peraturan yang telah ditetapkan. Peserta yang melanggar peraturan akan dikenakan sanksi <strong>WO (Walkover)</strong> dan tidak memperoleh poin.</p></div></section>':'';
  const rulesMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-rules ll-info-glass" aria-label="Peraturan Pertandingan Season 3"><header class="ll-info-rules-head"><h3>Peraturan Pertandingan</h3></header><div class="ll-info-round-label">- PUTARAN PERTAMA -</div><div class="ll-info-date-plain"><span>14 DESEMBER 2026 – 28 DESEMBER 2026</span></div><div class="ll-info-rule-list"><div class="ll-info-rule"><span class="ll-info-rule-no">1</span><p>Waktu pertandingan <strong>7 MENIT</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">2</span><p>Kondisi kandang/tandang <strong>BAIK SEKALI</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">3</span><p>Tidak diperbolehkan <strong>MAIN SANGKAR</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">4</span><p>Tidak bisa diwakilkan oleh orang lain</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">5</span><p>Wajib menyelesaikan <strong>SELURUH</strong> pertandingan pada waktu yang sudah ditentukan</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">6</span><p>Hasil pertandingan harap dikirimkan ke dalam <strong>WAG</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">7</span><p>JIKA KONEKSI TIDAK STABIL YANG MENGAKIBATKAN TERGANGGU JALANNYA PERTANDINGAN MAKA KEDUA PEMAIN MENCARI <strong>WIN WIN SOLUTION</strong>.</p></div></div><footer class="ll-info-rules-foot">SELAMAT BERTANDING</footer></section>':'';
- return '<div class="ll-info-page">'+announcementMarkup+developmentMarkup+rulesMarkup+'</div>'+ (activeSeason===3?'<aside class="ll-league-assistant" aria-label="Asisten Lalaku League"><div class="ll-assistant-bubble"><span class="ll-assistant-tag">LALAKU ASSISTANT</span><span class="ll-assistant-message ll-assistant-message-one">Selamat datang di Lalaku League Season 3!</span><span class="ll-assistant-message ll-assistant-message-two">Jangan lupa selesaikan pertandingan sesuai jadwal, ya!</span><span class="ll-assistant-message ll-assistant-message-three">Laporkan hasil pertandingan ke WAG setelah bermain.</span></div><div class="ll-assistant-avatar" aria-hidden="true"><span>LL</span><i></i></div></aside>':'');
+ return '<div class="ll-info-page">'+announcementMarkup+developmentMarkup+rulesMarkup+'</div>'+ (activeSeason===3?'<aside class="ll-league-assistant" id="llBangYarAssistant" aria-label="BangYAR.ai"><div class="ll-assistant-bubble" id="llAssistantGreeting"><span class="ll-assistant-tag">BANGYAR.AI · ASISTEN LIGA</span><span class="ll-assistant-message ll-assistant-message-one">Halo! Selamat datang di Lalaku League Season 3.</span><span class="ll-assistant-message ll-assistant-message-two">Butuh info jadwal atau klasemen? Saya siap membantu.</span><span class="ll-assistant-message ll-assistant-message-three">Jangan lupa laporkan hasil pertandingan ke WAG.</span></div><button type="button" class="ll-assistant-avatar" id="llAssistantOpen" aria-label="Buka chat BangYAR.ai"><span>🤖</span><i></i></button><section class="ll-assistant-chat" id="llAssistantChat" aria-label="Percakapan BangYAR.ai" hidden><header><div><b>BangYAR.ai</b><small>Asisten Lalaku League · Online</small></div><button type="button" id="llAssistantClose" aria-label="Tutup chat">×</button></header><div class="ll-assistant-chat-body" id="llAssistantChatBody"><div class="ll-chat-line bot">Halo! 👋 Saya BangYAR.ai. Ada yang ingin kamu ketahui tentang Lalaku League?</div></div><form id="llAssistantChatForm"><input id="llAssistantChatInput" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" aria-label="Tulis pertanyaan"><button type="submit" aria-label="Kirim pesan">➤</button></form><small class="ll-assistant-note">Versi awal · Jawaban otomatis dasar</small></section></aside>':'');
 }
 function openPage(page){if(page==='matches')page='schedule';document.body.classList.toggle('ll-inner-page',page!=='home');const adminArea=$('admin-area');if(adminArea)adminArea.classList.add('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);syncPrimaryNavActive(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else if(page==='info')body=renderInfoPage();else body='<div class="empty-state">Halaman tidak ditemukan.</div>';;const portalMarkup='<section class="ll-hero ll-reference-hero ll-inner-portal-hero" aria-label="Portal animasi Lalaku League"><div class="ll-champion-square" aria-label="Galeri juara berganti otomatis"><img class="ll-champion-slide ll-champion-one" src="juara-musim1.webp" alt="Juara Season 1"><img class="ll-champion-slide ll-champion-two" src="juara-musim2.webp" alt="Juara Season 2"><img class="ll-champion-slide ll-champion-three" src="foto-utama-portal.webp" alt="Portal Utama Lalaku League"></div></section>';
 removeInnerPortal();detail.innerHTML=`${body}`;
@@ -6025,4 +6025,50 @@ document.addEventListener('focusin',e=>{
 }
 </style>
 
-</body></html>
+<style id="ll-bangyar-chat-ui">
+.ll-league-assistant{pointer-events:auto;max-width:min(320px,82vw)}
+.ll-assistant-avatar{cursor:pointer;pointer-events:auto;width:66px;height:66px;font-size:30px;color:#fff;background:radial-gradient(circle at 30% 20%,#f7fbff,#b7d7eb 34%,#102c4b 72%);border:2px solid #e7c36e;box-shadow:0 0 0 4px rgba(218,174,78,.14),0 7px 22px #0009,0 0 18px rgba(31,180,255,.25)}
+.ll-assistant-avatar span{font-size:32px;line-height:1}
+.ll-assistant-bubble{cursor:pointer;max-width:270px}
+.ll-assistant-chat{width:min(340px,84vw);height:min(430px,58vh);min-height:300px;overflow:hidden;border:1.5px solid #d8b45f;border-radius:18px;background:linear-gradient(145deg,rgba(7,24,43,.97),rgba(13,42,68,.94));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 14px 42px #000a,0 0 20px rgba(218,174,78,.18);display:flex;flex-direction:column;color:#f5f7fb;animation:llAssistantChatIn .24s ease-out}
+.ll-assistant-chat[hidden]{display:none}
+.ll-assistant-chat header{padding:13px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(224,188,105,.4);background:linear-gradient(90deg,rgba(16,48,75,.96),rgba(8,25,45,.96))}
+.ll-assistant-chat header b{display:block;color:#f5d98f;font-size:14px;letter-spacing:.04em}
+.ll-assistant-chat header small{display:block;color:#b9c8d8;font-size:10px;margin-top:3px}
+.ll-assistant-chat header button{border:0;background:transparent;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.ll-assistant-chat-body{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}
+.ll-chat-line{max-width:88%;padding:9px 11px;border-radius:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.ll-chat-line.bot{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(220,190,120,.24);color:#f3f6fb;border-bottom-left-radius:3px}
+.ll-chat-line.user{align-self:flex-end;background:linear-gradient(135deg,#d8b45f,#f2d98e);color:#14243a;border-bottom-right-radius:3px}
+#llAssistantChatForm{display:flex;gap:7px;padding:10px;border-top:1px solid rgba(224,188,105,.25)}
+#llAssistantChatInput{min-width:0;flex:1;border:1px solid rgba(221,190,119,.45);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;padding:10px 11px;font-size:13px;outline:none}
+#llAssistantChatInput::placeholder{color:#aab9ca}
+#llAssistantChatForm button{width:40px;border:0;border-radius:10px;background:linear-gradient(135deg,#f2d98e,#c69a3c);color:#10233b;font-size:19px;font-weight:900}
+.ll-assistant-note{padding:0 12px 9px;color:#91a4b8;font-size:9px;text-align:center}
+@keyframes llAssistantChatIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.ll-league-assistant{right:10px;bottom:76px}.ll-assistant-chat{height:min(410px,56vh)}}
+</style>
+<script id="ll-bangyar-chat-runtime">
+(function(){
+ if(window.__llBangYarAssistantBound)return;window.__llBangYarAssistantBound=true;
+ document.addEventListener('click',function(e){
+  const open=e.target.closest('#llAssistantOpen,#llAssistantGreeting');
+  if(open){const panel=document.getElementById('llAssistantChat');if(panel){panel.hidden=false;const input=document.getElementById('llAssistantChatInput');if(input)setTimeout(()=>input.focus(),80)}}
+  if(e.target.closest('#llAssistantClose')){const panel=document.getElementById('llAssistantChat');if(panel)panel.hidden=true}
+ });
+ document.addEventListener('submit',function(e){
+  if(e.target.id!=='llAssistantChatForm')return;e.preventDefault();
+  const input=document.getElementById('llAssistantChatInput'),body=document.getElementById('llAssistantChatBody');if(!input||!body)return;
+  const message=input.value.trim();if(!message)return;
+  const user=document.createElement('div');user.className='ll-chat-line user';user.textContent=message;body.appendChild(user);input.value='';
+  const reply=document.createElement('div');reply.className='ll-chat-line bot';
+  const q=message.toLowerCase();
+  if(/jadwal|pertandingan/.test(q))reply.textContent='Untuk jadwal pertandingan, buka menu PERTANDINGAN. Di sana kamu bisa melihat daftar laga Lalaku League.';
+  else if(/klasemen|peringkat|poin/.test(q))reply.textContent='Kamu bisa melihat posisi, poin, dan statistik pemain melalui menu KLASEMEN.';
+  else if(/aturan|peraturan|wo|walkover/.test(q))reply.textContent='Peraturan resmi Season 3 tersedia di menu INFORMASI. Pastikan membaca seluruh ketentuannya sebelum bertanding.';
+  else if(/hasil|skor|lapor/.test(q))reply.textContent='Setelah pertandingan selesai, kirimkan hasilnya ke WAG sesuai ketentuan liga.';
+  else reply.textContent='Terima kasih sudah bertanya! Saya masih dalam tahap awal. Untuk informasi resmi, silakan cek menu PERTANDINGAN, KLASEMEN, dan INFORMASI.';
+  body.appendChild(reply);body.scrollTop=body.scrollHeight;
+ });
+})();
+</script></body></html>
