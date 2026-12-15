@@ -2633,7 +2633,7 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
       </nav>
       <aside class="ll-league-assistant ll-home-assistant" id="llBangYarAssistant" aria-label="BangYAR.ai · Update skor pertandingan">
         <div class="ll-assistant-bubble ll-home-assistant-bubble" aria-live="polite">
-          <span class="ll-assistant-tag">BANGYAR.AI · UPDATE SKOR</span>
+          <span class="ll-assistant-tag"><i class="ll-score-update-indicator" aria-hidden="true"></i>BANGYAR.AI · UPDATE SKOR</span>
           <span class="ll-home-assistant-score" id="llAssistantScoreMessage">Memuat informasi skor terbaru...</span>
           <span class="ll-home-assistant-hint">PEMBARUAN PERTANDINGAN</span>
         </div>
@@ -7280,4 +7280,21 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-ho
  font-weight:800!important;letter-spacing:.09em!important;
  text-shadow:0 0 5px rgba(117,207,255,.3)!important;
 }
+</style>
+
+
+<style id="ll-score-update-indicator-v1">
+/* Subtle live-like pulse beside the score update label. Visual indicator only. */
+#llBangYarAssistant .ll-assistant-tag .ll-score-update-indicator{
+ display:inline-block!important;width:7px!important;height:7px!important;flex:0 0 7px!important;
+ margin:0 6px 1px 0!important;border-radius:50%!important;vertical-align:middle!important;
+ background:#75F0C1!important;border:1px solid rgba(224,255,245,.95)!important;
+ box-shadow:0 0 4px rgba(117,240,193,.9),0 0 9px rgba(117,240,193,.65)!important;
+ animation:llScoreUpdatePulse 1.05s ease-in-out infinite!important;
+}
+@keyframes llScoreUpdatePulse{
+ 0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 4px rgba(117,240,193,.9),0 0 9px rgba(117,240,193,.65)}
+ 50%{opacity:.22;transform:scale(.72);box-shadow:0 0 1px rgba(117,240,193,.35)}
+}
+@media(prefers-reduced-motion:reduce){#llBangYarAssistant .ll-assistant-tag .ll-score-update-indicator{animation:none!important}}
 </style>
