@@ -2637,7 +2637,7 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
           <span class="ll-home-assistant-score" id="llAssistantScoreMessage">Memuat informasi skor terbaru...</span>
           <span class="ll-home-assistant-hint">PEMBARUAN PERTANDINGAN</span>
         </div>
-        <div class="ll-home-assistant-mascot" aria-hidden="true">
+        <div class="ll-home-assistant-mascot" role="button" tabindex="0" aria-label="Buka pembaruan skor BangYAR.ai" aria-expanded="false">
           <img src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-testing/main/assets/bangyar-ai-mascot.webp" alt="" loading="lazy">
                   </div>
       </aside>
@@ -6956,6 +6956,63 @@ document.addEventListener('focusin',e=>{
 })();
 </script>
 
+
+<style id="ll-home-assistant-tap-to-reveal-v1">
+/* Mode awal: robot saja. Ketuk robot untuk membuka balon pembaruan skor. */
+#llBangYarAssistant.ll-home-assistant{
+ position:fixed!important;width:138px!important;height:152px!important;
+ min-width:138px!important;max-width:138px!important;display:block!important;
+ overflow:visible!important;touch-action:none!important;pointer-events:auto!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+ width:138px!important;height:152px!important;margin:0!important;padding:0!important;
+ display:grid!important;place-items:center!important;z-index:4!important;
+ pointer-events:auto!important;touch-action:none!important;cursor:pointer!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ pointer-events:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ position:absolute!important;left:auto!important;right:calc(100% - 22px)!important;
+ top:-8px!important;bottom:auto!important;
+ width:min(238px,calc(100vw - 100px))!important;max-width:none!important;
+ box-sizing:border-box!important;margin:0!important;z-index:3!important;
+ display:none!important;pointer-events:none!important;touch-action:none!important;
+}
+#llBangYarAssistant.ll-home-assistant:not(.ll-assistant-open) .ll-home-assistant-bubble{
+ display:none!important;
+}
+#llBangYarAssistant.ll-home-assistant.ll-assistant-open .ll-home-assistant-bubble{
+ display:block!important;animation:llAssistantBubbleReveal .22s ease-out both!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+ left:auto!important;right:-8px!important;top:58%!important;bottom:auto!important;
+ transform:translateY(-50%) rotate(45deg)!important;
+ border-right:1px solid rgba(190,220,247,.78)!important;
+ border-top:1px solid rgba(190,220,247,.78)!important;
+ border-bottom:0!important;border-left:0!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot:focus-visible{
+ outline:2px solid #e9c96f!important;outline-offset:3px!important;border-radius:18px!important;
+}
+@keyframes llAssistantBubbleReveal{
+ from{opacity:0;transform:translateX(8px) scale(.97)}
+ to{opacity:1;transform:translateX(0) scale(1)}
+}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant{width:122px!important;min-width:122px!important;max-width:122px!important;height:136px!important}
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{width:122px!important;height:136px!important}
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  right:calc(100% - 18px)!important;top:-5px!important;
+  width:min(222px,calc(100vw - 88px))!important;padding:9px 10px!important;
+ }
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){#llBangYarAssistant.ll-home-assistant.ll-assistant-open .ll-home-assistant-bubble{animation:none!important}}
+</style>
+
 </body></html>
 
 <style id="ll-home-assistant-group-drag-v1">
@@ -7012,17 +7069,24 @@ document.addEventListener('focusin',e=>{
 (function(){
  function init(){
   const g=document.getElementById('llBangYarAssistant');
-  if(!g||g.dataset.groupDragReady==='v5')return;
-  g.dataset.groupDragReady='v5';
+  if(!g||g.dataset.groupDragReady==='v6')return;
+  g.dataset.groupDragReady='v6';
   document.body.appendChild(g);
-  g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
-  /* Prevent Android Chrome's native long-press context menu on this widget. */
+  const mascot=g.querySelector('.ll-home-assistant-mascot');
+  const bubble=g.querySelector('.ll-home-assistant-bubble');
+  if(mascot){
+   mascot.setAttribute('role','button');
+   mascot.setAttribute('tabindex','0');
+   mascot.setAttribute('aria-label','Buka pembaruan skor BangYAR.ai');
+   mascot.setAttribute('aria-expanded','false');
+  }
+  g.classList.remove('ll-assistant-open');
+  g.setAttribute('title','Ketuk robot untuk melihat pembaruan skor. Tekan dan tahan untuk menggeser.');
   ['contextmenu','selectstart','dragstart'].forEach(type=>{
    g.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();return false;});
   });
-
   const key='lalakuAssistantViewportPositionV5';
-  let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
+  let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false,startTarget=null;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   function setPos(l,t,save){
    l=clamp(l,8,Math.max(8,innerWidth-g.offsetWidth-8));
@@ -7037,13 +7101,14 @@ document.addEventListener('focusin',e=>{
   let p=null;try{p=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(p&&Number.isFinite(p.l)&&Number.isFinite(p.t))setPos(p.l,p.t,false);
-   else setPos((innerWidth-g.offsetWidth)/2,(innerHeight-g.offsetHeight)/2,false);
+   else setPos(Math.max(8,innerWidth-g.offsetWidth-16),Math.max(8,innerHeight-g.offsetHeight-120),false);
   }));
   g.addEventListener('pointerdown',e=>{
    if(e.button!==undefined&&e.button!==0)return;
    if(!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
    pid=e.pointerId;x0=e.clientX;y0=e.clientY;
-   const r=g.getBoundingClientRect();l0=r.left;t0=r.top;drag=false;moved=false;
+   const r=g.getBoundingClientRect();l0=r.left;t0=r.top;
+   drag=false;moved=false;startTarget=e.target;
    try{g.setPointerCapture(pid)}catch(err){}
    timer=setTimeout(()=>{if(pid===e.pointerId){drag=true;g.classList.add('ll-assistant-dragging')}},300);
    e.preventDefault();
@@ -7052,17 +7117,26 @@ document.addEventListener('focusin',e=>{
    if(pid!==e.pointerId)return;
    const dx=e.clientX-x0,dy=e.clientY-y0;
    if(Math.hypot(dx,dy)>8)moved=true;
-   if(!drag&&moved){clearTimeout(timer);return}
-   if(drag){e.preventDefault();setPos(l0+dx,t0+dy,false)}
+   if(!drag&&moved){clearTimeout(timer);return;}
+   if(drag){e.preventDefault();setPos(l0+dx,t0+dy,false);}
   },{passive:false});
   function finish(e){
    if(pid!==e.pointerId)return;
    clearTimeout(timer);
-   if(drag){const r=g.getBoundingClientRect();setPos(r.left,r.top,true)}
-   pid=null;drag=false;g.classList.remove('ll-assistant-dragging');
+   if(drag){const r=g.getBoundingClientRect();setPos(r.left,r.top,true);}
+   else if(!moved&&startTarget&&startTarget.closest('.ll-home-assistant-mascot')){
+    const opened=g.classList.toggle('ll-assistant-open');
+    if(mascot){mascot.setAttribute('aria-expanded',String(opened));mascot.setAttribute('aria-label',opened?'Tutup pembaruan skor BangYAR.ai':'Buka pembaruan skor BangYAR.ai');}
+   }
+   pid=null;drag=false;moved=false;startTarget=null;
+   g.classList.remove('ll-assistant-dragging');
   }
-  g.addEventListener('pointerup',finish);g.addEventListener('pointercancel',finish);
-  addEventListener('resize',()=>{const r=g.getBoundingClientRect();setPos(r.left,r.top,true)});
+  g.addEventListener('pointerup',finish);
+  g.addEventListener('pointercancel',finish);
+  if(mascot)mascot.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();const opened=g.classList.toggle('ll-assistant-open');mascot.setAttribute('aria-expanded',String(opened));mascot.setAttribute('aria-label',opened?'Tutup pembaruan skor BangYAR.ai':'Buka pembaruan skor BangYAR.ai');}
+  });
+  addEventListener('resize',()=>{const r=g.getBoundingClientRect();setPos(r.left,r.top,true);});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
