@@ -2596,6 +2596,7 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 </style>
 
 <style id="ll-christmas-welcome-v1">
+/* ll-christmas-art-position-fireworks-layer-v2 */
 /* Static Christmas welcome screen — Testing only */
 #llChristmasWelcome{
  position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;
@@ -2630,6 +2631,18 @@ body.ll-christmas-lock{overflow:hidden!important}
  #llChristmasWelcome .ll-christmas-enter{min-height:44px;padding:10px 24px}
 }
 @media(prefers-reduced-motion:reduce){#llChristmasWelcome{transition:none}}
+
+/* Position correction: lift the Christmas artwork and keep fireworks visibly behind it. */
+#llChristmasWelcome{overflow:hidden!important;justify-content:center!important}
+#llChristmasFireworks{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;pointer-events:none!important}
+#llChristmasWelcome .ll-christmas-art,
+#llChristmasWelcome .ll-christmas-enter{position:relative!important;z-index:2!important;transform:translateY(-6vh)}
+#llChristmasWelcome .ll-christmas-close{z-index:3!important}
+@media(max-width:520px){
+ #llChristmasWelcome{gap:8px!important;padding-top:8px!important;padding-bottom:8px!important}
+ #llChristmasWelcome .ll-christmas-art{max-height:70dvh!important;transform:translateY(-9vh)!important}
+ #llChristmasWelcome .ll-christmas-enter{transform:translateY(-9vh)!important}
+}
 </style>
 #llChristmasFireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #llChristmasWelcome .ll-christmas-art,#llChristmasWelcome .ll-christmas-enter{position:relative;z-index:1}
